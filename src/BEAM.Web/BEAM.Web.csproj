@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Data/demo-games.json" />
+    <EmbeddedResource Include="Data/mame2003-plus.json.gz" />
     <ProjectReference Include="..\BEAM.ServiceDefaults\BEAM.ServiceDefaults.csproj" />
     <ProjectReference Include="..\BEAM.DAL\BEAM.DAL.csproj" />
   </ItemGroup>

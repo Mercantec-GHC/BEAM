@@ -8,7 +8,8 @@
 <PageTitle>Emulated games | BEAM</PageTitle>
 <h1>Emulated games</h1>
 <a class="btn btn-outline-primary mb-3" href="/GameSlider" data-enhance-nav="false">Open game selector</a>
-<p>Add a ROM, choose its system, and launch it from your library or the game selector.</p>
+<p>Upload a ROM ZIP to detect its system and add recognized games to your library and game selector automatically. Choose a system manually for unrecognized files.</p>
+<p>Add any optional BIOS, cover and notes before choosing the ROM when automatic installation is enabled.</p>
 <p>ROMs up to 512 MB, optional BIOS up to 32 MB, and PNG/JPEG/WebP covers up to 5 MB. Saved files stay on this server; the player requires an internet connection.</p>
 @if (error is not null) { <div role="alert" class="alert alert-danger">@error</div> }
 @if (message is not null) { <p role="status" class="alert alert-success">@message</p> }
@@ -23,14 +24,17 @@
     <fieldset disabled="@(!ready || busy)" class="border rounded p-3 mb-4">
         <legend>Add a game</legend>
         <label for="emulated-title" class="form-label">Title</label>
-        <InputText id="emulated-title" class="form-control mb-3" @bind-Value="draft.Title" maxlength="120" />
+        <InputText id="emulated-title" class="form-control mb-3" @bind-Value="draft.Title" @bind-Value:after="() => inferredTitle = false" maxlength="120" />
         <label for="emulated-system" class="form-label">System / emulator</label>
         <InputSelect id="emulated-system" class="form-select mb-2" @bind-Value="draft.Core">
+            <option value="auto">Detect automatically</option>
             @foreach (var system in EmulatorSystems.All) { <option value="@system.Core">@system.Name</option> }
         </InputSelect>
         <p class="text-muted">@EmulatorSystems.Find(draft.Core)?.Hint</p>
         <label for="emulated-rom" class="form-label">ROM file (required)</label>
-        <InputFile @key="fileInputKey" id="emulated-rom" class="form-control mb-3" OnChange="e => rom = e.File" accept="@string.Join(',', EmulatorSystems.Find(draft.Core)!.Extensions)" />
+        <InputFile @key="fileInputKey" id="emulated-rom" class="form-control mb-3" OnChange="RomSelectedAsync" accept="@string.Join(',', EmulatorSystems.All.SelectMany(system => system.Extensions).Distinct())" />
+        <label class="d-block mb-3"><InputCheckbox @bind-Value="autoInstall" /> Install recognized ROMs immediately when automatic detection is selected</label>
+        @if (detectionMessage is not null) { <p role="status" class="alert alert-info">@detectionMessage</p> }
         <label for="emulated-bios" class="form-label">BIOS file (optional)</label>
         <InputFile @key="(fileInputKey + 1)" id="emulated-bios" class="form-control mb-3" OnChange="e => bios = e.File" accept=".bin,.rom,.zip" />
         <label for="emulated-cover" class="form-label">Cover image (optional)</label>
@@ -75,6 +79,9 @@
     private IBrowserFile? rom, bios, cover;
     private List<Game> games = [];
     private string? error, message;
+    private string? detectionMessage;
+    private bool autoInstall = true;
+    private bool inferredTitle;
     private bool ready, busy;
     private int fileInputKey;
     private int? savedGameId;
@@ -90,6 +97,20 @@
     protected override void OnAfterRender(bool firstRender) { if (firstRender) { ready = true; StateHasChanged(); } }
     private async Task ReloadAsync() => games = (await Repository.ListAsync()).Where(game => game.EmulatorCore is not null).ToList();
 
+    private async Task RomSelectedAsync(InputFileChangeEventArgs args)
+    {
+        rom = args.File;
+        error = message = detectionMessage = null;
+        savedGameId = null;
+        if (string.IsNullOrWhiteSpace(draft.Title) || inferredTitle)
+        {
+            draft.Title = Path.GetFileNameWithoutExtension(rom.Name).Replace('_', ' ');
+            draft.Title = draft.Title[..Math.Min(120, draft.Title.Length)];
+            inferredTitle = true;
+        }
+        if (draft.Core == "auto" && autoInstall) await SaveAsync();
+    }
+
     private async Task SaveAsync()
     {
         if (busy) return;
@@ -97,10 +118,12 @@
         string? package = null;
         try
         {
-            var system = EmulatorSystems.Find(draft.Core) ?? throw new ArgumentException("Choose a supported system.");
             if (string.IsNullOrWhiteSpace(draft.Title)) throw new ArgumentException("Enter a title.");
+            if (draft.Title.Length > 120 || draft.ControlNotes?.Length > 1000) throw new ArgumentException("Title must be at most 120 characters and notes at most 1000 characters.");
             if (rom is null) throw new ArgumentException("Choose a ROM file.");
-            if (!system.Extensions.Contains(Path.GetExtension(rom.Name).ToLowerInvariant()))
+            var system = EmulatorSystems.Find(draft.Core);
+            if (draft.Core != "auto" && system is null) throw new ArgumentException("Choose a supported system.");
+            if (system is not null && !system.Extensions.Contains(Path.GetExtension(rom.Name).ToLowerInvariant()))
                 throw new ArgumentException($"This system accepts {string.Join(", ", system.Extensions)} files.");
             if (bios is not null && !new[] { ".bin", ".rom", ".zip" }.Contains(Path.GetExtension(bios.Name).ToLowerInvariant()))
                 throw new ArgumentException("BIOS files must be BIN, ROM or ZIP files.");
@@ -110,17 +133,34 @@
                 throw new ArgumentException("ROM, BIOS and cover files must have different filenames.");
             package = Guid.NewGuid().ToString("N");
             await Storage.SaveAsync(package, rom, GameAssetStore.MaxRomBytes);
+            var storedRomName = rom.Name;
+            if (draft.Core == "auto")
+            {
+                var detected = await RomDetector.DetectAsync(Storage.Resolve(package, rom.Name)!, rom.Name);
+                detectionMessage = detected.Message;
+                if (detected.Core is null) throw new ArgumentException(detected.Message);
+                system = EmulatorSystems.Find(detected.Core)!;
+                if (detected.FileName is not null && detected.FileName != rom.Name)
+                {
+                    storedRomName = GameAssetStore.FileName(detected.FileName);
+                    if (new[] { bios?.Name, cover?.Name }.Any(name => string.Equals(name, storedRomName, StringComparison.OrdinalIgnoreCase)))
+                        throw new ArgumentException("The detected arcade ROM filename conflicts with the BIOS or cover filename. Rename that optional file and retry.");
+                    File.Move(Storage.Resolve(package, rom.Name)!, Storage.Resolve(package, storedRomName)!);
+                }
+                if (inferredTitle && detected.Title is not null)
+                    draft.Title = detected.Title[..Math.Min(120, detected.Title.Length)];
+            }
             if (bios is not null) await Storage.SaveAsync(package, bios, GameAssetStore.MaxBiosBytes);
             if (cover is not null) await Storage.SaveAsync(package, cover, GameAssetStore.MaxCoverBytes, cover: true);
             savedGameId = await Repository.AddEmulatedAsync(new Game
             {
-                Name = draft.Title.Trim(), EmulatorCore = draft.Core, PackageId = package,
-                RomFileName = rom.Name, BiosFileName = bios?.Name, CoverFileName = cover?.Name,
-                Categories = string.Join(',', new[] { "roms", draft.Arcade ? "arcade" : null, draft.Fighter ? "fighter" : null }.Where(id => id is not null)),
+                Name = draft.Title.Trim(), EmulatorCore = system!.Core, PackageId = package,
+                RomFileName = storedRomName, BiosFileName = bios?.Name, CoverFileName = cover?.Name,
+                Categories = string.Join(',', new[] { "roms", draft.Arcade || system.Core is "mame2003_plus" or "fbneo" ? "arcade" : null, draft.Fighter ? "fighter" : null }.Where(id => id is not null)),
                 ControlNotes = draft.ControlNotes?.Trim()
             });
             package = null; // The committed database row now owns the package.
-            draft = new(); rom = bios = cover = null; fileInputKey += 3;
+            draft = new(); rom = bios = cover = null; fileInputKey += 3; inferredTitle = false;
             message = "Game saved. It is now available in your library and the game selector.";
             await ReloadAsync();
         }
@@ -159,7 +199,7 @@
     private sealed class UploadDraft
     {
         [Required, MaxLength(120)] public string Title { get; set; } = "";
-        public string Core { get; set; } = "fceumm";
+        public string Core { get; set; } = "auto";
         public bool Arcade { get; set; }
         public bool Fighter { get; set; }
         [MaxLength(1000)] public string? ControlNotes { get; set; }
