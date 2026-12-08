@@ -6,7 +6,7 @@ const source = fs.readFileSync(require('node:path').join(__dirname,
     '../src/BEAM.Web/Components/Games/GameCoverFlow.razor.js'), 'utf8');
 
 // Exercise the real event handlers and frame scheduler without a browser dependency.
-function setup(counts = 7, initialGame) {
+function setup(counts = 7, initialGame, gamepads) {
     class Element {
         constructor() { this.dataset = {}; this.style = {}; this.attributes = {}; this.events = {}; }
         addEventListener(type, handler, options = {}) {
@@ -73,6 +73,7 @@ function setup(counts = 7, initialGame) {
         HTMLElement: Element,
         URL,
         window: hostWindow,
+        navigator: gamepads ? { getGamepads: () => gamepads } : {},
         MutationObserver: class { observe() {} disconnect() {} },
         AbortController,
         document: { activeElement: null },
@@ -86,10 +87,10 @@ function setup(counts = 7, initialGame) {
     root.querySelector = selector => nodes[selector];
     root.querySelectorAll = () => cards;
     root.connectedCallback();
-    const flush = () => {
+    const flush = (now = 0) => {
         const callbacks = [...frames.values()];
         frames.clear();
-        callbacks.forEach(callback => callback());
+        callbacks.forEach(callback => callback(now));
     };
     let time = 0;
     const key = (key, extra = {}) => {
@@ -99,6 +100,43 @@ function setup(counts = 7, initialGame) {
     const selected = () => cards.find(card => card.attributes['aria-pressed'] === 'true');
     return { root, cards, stage, nodes, frames, flush, key, selected, launches, session, player, hostWindow, makeDocument };
 }
+
+test('controller directions repeat, launch is edge triggered, and return preserves selection', () => {
+    const pad = { index: 0, axes: [0, 0], buttons: Array.from({ length: 16 }, () => ({ pressed: false })) };
+    const pads = [null, pad];
+    const app = setup([7, 3], undefined, pads);
+    const tick = time => { app.flush(time); app.flush(time); };
+    pad.buttons[15].pressed = true;
+    tick(0);
+    assert.equal(Number(app.selected().dataset.index), 1);
+    tick(200);
+    assert.equal(Number(app.selected().dataset.index), 1);
+    tick(350);
+    assert.equal(Number(app.selected().dataset.index), 2);
+    pad.buttons[15].pressed = false;
+    pad.buttons[0].pressed = true;
+    tick(400);
+    assert.equal(app.launches.length, 1);
+    pad.axes[0] = 1;
+    tick(800);
+    assert.equal(Number(app.selected().dataset.index), 2, 'game input cannot move selector');
+    pad.buttons[8].pressed = pad.buttons[9].pressed = true;
+    tick(900);
+    assert.equal(app.session.hidden, true);
+    tick(950);
+    assert.equal(app.launches.length, 1, 'held buttons cannot relaunch on return');
+    pad.buttons.forEach(button => button.pressed = false);
+    pad.axes = [0.2, -0.2];
+    tick(1000);
+    assert.equal(Number(app.selected().dataset.index), 2, 'stick drift stays in dead zone');
+    pad.axes[1] = -1;
+    tick(1100);
+    assert.equal(app.root.dataset.category, 'category-1');
+    pads[1] = null;
+    tick(1200);
+    app.root.disconnectedCallback();
+    assert.equal(app.frames.size, 0);
+});
 
 test('game opens in the same page and return unloads it while preserving selection', () => {
     const app = setup(7, 'category-0-game-2');

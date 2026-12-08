@@ -6,8 +6,8 @@ const webRoot = path.join(__dirname, '../src/BEAM.Web');
 const catalog = JSON.parse(fs.readFileSync(path.join(webRoot, 'Data/demo-games.json'), 'utf8'));
 const categoryNames = { all: 'All games', homemade: 'Homemade', roms: 'ROMS', arcade: 'Arcade', fighter: 'Fighter' };
 
-test('bundled catalog contains only the installed playable game', () => {
-    assert.deepEqual(catalog.map(game => game.id), ['beam-dodge']);
+test('bundled catalog contains installed playable games', () => {
+    assert.deepEqual(catalog.map(game => game.id), ['shadow-jumper', 'shadow-jump-unity']);
     for (const game of catalog) {
         assert.ok(game.launchUrl);
         assert.ok(fs.existsSync(path.join(webRoot, 'wwwroot', game.launchUrl)));
@@ -16,9 +16,9 @@ test('bundled catalog contains only the installed playable game', () => {
 });
 
 test('bundled game retains its source/genre categories and launch target', () => {
-    const dodge = catalog[0];
-    assert.deepEqual(dodge.categoryIds, ['homemade', 'arcade']);
-    assert.equal(dodge.launchUrl, '/games/beam-dodge/index.html');
+    const game = catalog[0];
+    assert.deepEqual(game.categoryIds, ['homemade', 'arcade']);
+    assert.equal(game.launchUrl, '/games/shadow-jumper/index.html');
 });
 
 test('covers are small local SVGs and the generic cover has no fictional game title', () => {
@@ -51,7 +51,7 @@ test('running selector starts with all real games and groups the same entries by
     assert.equal(new Set(all.map(game => game['data-id'])).size, all.length);
     for (const game of all) {
         assert.ok(game['data-launch'], 'Every game has a launch target');
-        assert.ok(game['data-id'] === 'beam-dodge' || /^uploaded-\d+$/.test(game['data-id']), 'No fictional catalog entries');
+        assert.ok(catalog.some(bundled => bundled.id === game['data-id']) || fs.existsSync(path.join(webRoot, 'wwwroot/games', game['data-id'], 'index.html')) || /^uploaded-\d+$/.test(game['data-id']), 'No fictional catalog entries');
     }
     assert.deepEqual(views.map(view => view.id), Object.keys(categoryNames).filter(id => id === 'all' || all.some(game => game['data-categories'].split(',').includes(id))));
     for (const view of views) {
@@ -61,8 +61,8 @@ test('running selector starts with all real games and groups the same entries by
     }
     for (const bundled of catalog) {
         const rendered = all.find(game => game['data-id'] === bundled.id);
-        assert.ok(rendered);
-        assert.equal(rendered['data-image'], bundled.imageUrl);
+        // Bundled entries may have been intentionally deleted from the managed catalog.
+        if (rendered) assert.equal(rendered['data-image'], bundled.imageUrl);
     }
     for (const asset of new Set(all.map(game => game['data-image']))) {
         const cover = await fetch(base + asset);

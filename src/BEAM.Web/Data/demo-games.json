@@ -1,13 +1,24 @@
 [
   {
-    "id": "beam-dodge",
-    "title": "BEAM Dodge",
-    "genre": "arcade",
-    "imageUrl": "/images/games/beam-dodge.svg",
+    "id": "shadow-jumper",
+    "title": "Shadow Jumper",
+    "genre": "platformer",
+    "imageUrl": "/images/games/shadow-jumper.svg",
     "categoryIds": [
       "homemade",
       "arcade"
     ],
-    "launchUrl": "/games/beam-dodge/index.html"
+    "launchUrl": "/games/shadow-jumper/index.html"
+  },
+  {
+    "id": "shadow-jump-unity",
+    "title": "Shadow Jump (Unity)",
+    "genre": "platformer",
+    "imageUrl": "/images/games/shadow-jumper.svg",
+    "categoryIds": [
+      "homemade",
+      "arcade"
+    ],
+    "launchUrl": "/games/shadow-jump-unity/index.html"
   }
 ]

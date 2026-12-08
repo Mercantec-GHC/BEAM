@@ -177,6 +177,47 @@ class BeamCoverFlow extends HTMLElement {
             lastRepeatedKey = event.timeStamp;
             move(delta);
         }, options);
+        // Poll locally so controllers keep working when a game iframe has focus.
+        // Keep each controller's edges independent and require a fresh launch press.
+        if (typeof navigator !== 'undefined' && navigator.getGamepads) {
+            const states = new Map();
+            const poll = now => {
+                const connected = new Set();
+                let handled = false;
+                for (const pad of navigator.getGamepads()) {
+                    if (!pad || pad.connected === false) continue;
+                    connected.add(pad.index);
+                    const previous = states.get(pad.index) ?? {};
+                    const pressed = index => !!pad.buttons[index]?.pressed;
+                    const x = pad.axes[0] ?? 0;
+                    const y = pad.axes[1] ?? 0;
+                    const horizontal = (pressed(15) || x > 0.55 ? 1 : 0) - (pressed(14) || x < -0.55 ? 1 : 0);
+                    const vertical = (pressed(12) || y < -0.55 ? 1 : 0) - (pressed(13) || y > 0.55 ? 1 : 0);
+                    const direction = vertical ? `v${vertical}` : horizontal ? `h${horizontal}` : '';
+                    const confirm = pressed(0) || pressed(9);
+                    const back = pressed(8) && pressed(9);
+                    let nextRepeat = previous.nextRepeat ?? 0;
+                    if (!document.hidden && !handled) {
+                        if (session && !session.hidden) {
+                            nextRepeat = Infinity;
+                            if (back && !previous.back) { returnToGames(); handled = true; }
+                        } else if (confirm && !previous.confirm && !back) {
+                            launch();
+                            handled = true;
+                        } else if (direction && (direction !== previous.direction || now >= nextRepeat)) {
+                            if (vertical) switchCategory(vertical);
+                            else move(horizontal);
+                            nextRepeat = now + (direction !== previous.direction ? 350 : 180);
+                            handled = true;
+                        }
+                    }
+                    states.set(pad.index, { direction, confirm, back, nextRepeat });
+                }
+                for (const index of states.keys()) if (!connected.has(index)) states.delete(index);
+                this.gamepadFrame = requestAnimationFrame(poll);
+            };
+            this.gamepadFrame = requestAnimationFrame(poll);
+        }
         paint(0, true);
         stage.addEventListener('click', event => {
             if (dragged) { dragged = false; return; }
@@ -218,6 +259,7 @@ class BeamCoverFlow extends HTMLElement {
         this.observer?.disconnect();
         this.controller?.abort();
         cancelAnimationFrame(this.frame);
+        cancelAnimationFrame(this.gamepadFrame);
         this.frame = 0;
 
     }

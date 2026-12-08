@@ -12,6 +12,12 @@ The online catalog uses PostgreSQL. Downloaded HTML/JavaScript/WebAssembly games
 
 ## Start with Docker Compose
 
+On Windows, double-click `Start-BEAM.cmd` to build/start the frontend and its dependencies, wait for readiness, and open GameSlider. Docker Desktop must be running and `.env` must already be configured. From PowerShell, you can also run `./Start-BEAM.ps1` (add `-NoBrowser` to skip opening the browser).
+
+The containers use `restart: unless-stopped`, so they restart when Docker starts after their first launch. Enable **Start Docker Desktop when you sign in** in Docker Desktop settings for automatic startup after signing into Windows. Manually stopped containers stay stopped; run the script to start them again. `docker compose down` removes the containers, so run the script again afterward to restore automatic startup.
+
+After changing the code, double-click `Redeploy-BEAM.cmd` or run `./Redeploy-BEAM.ps1` (optional `-NoBrowser`). It builds the web image before replacing the web container, starts its dependencies, waits for readiness, and opens GameSlider. PostgreSQL and uploaded-game volumes are preserved. It deploys the current local files; it does not pull changes from Git.
+
 Install Docker Desktop with Linux containers enabled. On first setup:
 
 ```powershell
@@ -63,6 +69,21 @@ To run the web project independently, configure `ConnectionStrings__beamdb` and,
 
 ## Game selector and categories
 
+Shadow Jumper is installed in All games, Homemade and Arcade. Open
+`/GameSlider?game=shadow-jumper` or `/games/shadow-jumper/index.html`.
+Move with Left/Right or A/D, jump with Space/Z, and toggle solid shadows with
+F/X. Gamepads use the stick/D-pad, A to jump and X to freeze; touch buttons are
+available on touch devices. R restarts and the cabinet's F8 returns to the slider.
+
+This browser port imports the original Dev-Game tower's 309 tiles, five shadow
+outlines, artwork, spawn and movement settings. It reimplements physics and
+lighting in Canvas/JavaScript; it is not an exact Unity export. Simplifications
+and source attribution are recorded in the game's `SOURCE.txt`. Rebuild its
+imported data with `node tools/import-shadow-jumper.cjs PATH_TO_CHECKOUT`.
+Run `node --test tests/shadow-jumper.test.cjs` for collision/shadow checks and
+`node tests/shadow-jumper-smoke.cjs` with Playwright for browser/slider checks.
+The game is self-contained but is not in the PWA offline download library.
+
 Open `/GameSlider`. It starts on **All games**, including saved uploads and the bundled BEAM Dodge game. Left/Right browse games, Up/Down cycle through nonempty categories (All games, Homemade, ROMS, Arcade, Fighter), and Enter launches the selection. Each category remembers its selection. Category changes use a short CSS tilt/slide in the chosen direction; set `--category-duration: 0ms` in `game-slider.css` to disable that motion. Reduced-motion preferences disable it automatically.
 
 The bundled catalog in `src/BEAM.Web/Data/demo-games.json` contains BEAM Dodge. Saved uploads are read from PostgreSQL each time the selector opens and merged into the same category views. Every upload appears in All games and ROMS, plus its selected Arcade/Fighter categories. The library's **View saved game in selector** and **Show in selector** links open `/GameSlider?game=uploaded-<id>` with that game selected. Deleting a game removes it from the selector on its next visit.
@@ -72,6 +93,14 @@ Fictional demo entries and their cover assets have been removed. Uploaded covers
 Run local checks with `node --test tests/carousel.test.cjs tests/catalog.test.cjs`. Set `BEAM_TEST_URL` to the running storefront URL to also verify rendered category membership and cover delivery.
 
 ## EmulatorJS and Tekken Tag Tournament
+
+### Controller controls
+
+Connect a USB or Bluetooth gamepad, then press a button so the browser detects it. EmulatorJS assigns controllers in connection order to up to four players, subject to game/core support. Default mappings cover the D-pad, face buttons, shoulders, triggers, stick clicks and analog sticks. Use **Start** to start and **Select / Back** to insert coins in arcade games. Player one's keyboard controls remain available (arrows, Z/X/A/S, Q/E, Enter and V for Select/coin).
+
+The standalone player exposes EmulatorJS's **Controls** toolbar button for remapping and player assignments. Saved browser mappings take precedence over these defaults. Configure unusual/nonstandard arcade controllers there before using the cabinet view. The cabinet view keeps the toolbar hidden and retains the physical F8 return button. Digital movement uses the D-pad; analog-stick support depends on the core. Browsers require HTTPS or localhost for gamepad access.
+
+Run `node --test tests/emulator-controls.test.cjs` to check the four-player defaults and toolbar behavior. Actual button layout, hot-plug behavior and game response still need verification with the target controllers and ROMs.
 
 ### Add games without changing code
 
@@ -97,7 +126,7 @@ For an arcade boot/input check, set `BEAM_ARCADE_ROM` to a complete ROM ZIP and 
 
 Select Tekken Tag in the game slider or open `/emulator/index.html`. Choose a local `tektagt.zip` (read by the browser, never uploaded), or place an authorized copy at `src/BEAM.Web/wwwroot/roms/tektagt.zip` before building/publishing. ROM ZIPs in that directory are ignored by Git. Installed ROMs are publicly served by the web app, so only deploy files you may distribute.
 
-The static launcher isolates EmulatorJS in an iframe, pins its CDN runtime to **4.2.3**, and selects **mame2003_plus** explicitly. Configure both players, coin, start, attack and tag controls through the emulator menu. Return to BEAM or restart using the buttons outside the iframe. The emulator is independent of the Blazor circuit.
+The static launcher isolates EmulatorJS in an iframe, pins its CDN runtime to **4.2.3**, and selects **mame2003_plus** explicitly. Controller defaults are provided for all four player slots; use Controls in the standalone player for game-specific attack and tag mappings. The emulator is independent of the Blazor circuit.
 
 This first integration requires connectivity to the EmulatorJS CDN. It is not included in the Dodge offline download. The ROM must match the shipped core's driver/ROM definitions; current upstream MAME 2003 Plus compatibility does not guarantee that the older pinned WebAssembly build supports a particular game. Browser boot tests and target-machine playability tests are separate checks.
 
@@ -164,3 +193,35 @@ Arcade Machines and stuff
 ## our documentation
 
 https://docs.google.com/document/d/11LQO4RGVMj__4UehWCmgdmXCMFZWWjUe9_7eakC0ipU/edit?pli=1&tab=t.0
+
+## Shadow Jump Unity build
+
+The original Unity WebGL export is bundled as **Shadow Jump (Unity)** in All games, Homemade and Arcade. Open /GameSlider?game=shadow-jump-unity to select it. It runs inside the slider; F8 returns to the selection. Source build: shadow_jump_build. The separate Shadow Jumper browser port remains available.
+
+
+## End-to-end testing
+
+The Playwright suite in `tests/e2e` exercises the real Blazor server, PostgreSQL persistence, ROM upload/detection, cabinet launch/F8 return, cached library reload, and offline navigation fallback. It uses generated ROM data and does not require commercial ROMs or the emulator CDN.
+
+With Node.js 22+ and a running migrated instance (see Docker Compose above):
+
+```powershell
+npm ci
+npx playwright install chromium
+npm run test:e2e
+```
+
+The default target is `http://localhost:18080`. Set `BEAM_TEST_URL` for another instance, or `BEAM_CHROMIUM_PATH` to use an existing browser. Use a disposable database for testing; each catalog/upload check cleans up its own entries, and browser storage is isolated per test. Do not run competing suites against the same instance.
+
+`npm run test:e2e:ui` opens interactive mode; `npm run test:e2e:report` opens the HTML report. Failed tests retain traces and screenshots under `test-results`. `npm test` runs the existing Node unit checks.
+
+`.github/workflows/e2e.yml` builds the current app with a fresh PostgreSQL volume on pushes and pull requests, waits for database readiness, runs the checks, and uploads reports/container logs. It removes only its isolated test stack afterward. Hardware gamepad behavior and real emulator/core compatibility remain separate manual/opt-in checks described above.
+
+
+### GitHub Actions CI
+
+The **BEAM CI** workflow runs on every push and pull request. It can also be started from **Actions → BEAM CI → Run workflow** once the workflow is on the default branch. The `.NET build and ROM detection` and `Browser end-to-end tests` jobs report separately on each commit/PR. New commits cancel outdated runs on the same branch.
+
+No repository secrets are needed: the workflow creates a disposable PostgreSQL database and builds the app from source. Download `e2e-results` from the workflow run for the HTML report, failure screenshots/traces, JUnit results, and container logs. Reports are kept for seven days.
+
+Commit and push the workflow together with `package.json`, `package-lock.json`, `playwright.config.cjs`, and `tests/e2e/` to activate it. To enforce passing checks before merge, select both BEAM CI jobs in the repository's branch protection/ruleset settings after their first run. This workflow validates the app; it does not deploy to a server.

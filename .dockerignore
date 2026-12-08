@@ -9,3 +9,7 @@ Branding
 .env
 **/App_Data
 test-results
+
+node_modules
+playwright-report
+blob-report

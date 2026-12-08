@@ -31,15 +31,39 @@
     window.EJS_player = '#game';
     window.EJS_pathtodata = 'https://cdn.emulatorjs.org/4.2.3/data/';
     window.EJS_startOnLoaded = true;
+    // EmulatorJS assigns connected pads to player slots and handles hot-plugging.
+    // Keep its native input path so saved remaps and core-specific controls work.
+    const buttons = [
+        'BUTTON_2', 'BUTTON_4', 'SELECT', 'START',
+        'DPAD_UP', 'DPAD_DOWN', 'DPAD_LEFT', 'DPAD_RIGHT',
+        'BUTTON_1', 'BUTTON_3', 'LEFT_TOP_SHOULDER', 'RIGHT_TOP_SHOULDER',
+        'LEFT_BOTTOM_SHOULDER', 'RIGHT_BOTTOM_SHOULDER', 'LEFT_STICK', 'RIGHT_STICK',
+        'LEFT_STICK_X:+1', 'LEFT_STICK_X:-1', 'LEFT_STICK_Y:+1', 'LEFT_STICK_Y:-1',
+        'RIGHT_STICK_X:+1', 'RIGHT_STICK_X:-1', 'RIGHT_STICK_Y:+1', 'RIGHT_STICK_Y:-1'
+    ];
+    const keys = ['x', 's', 'v', 'enter', 'up arrow', 'down arrow', 'left arrow', 'right arrow',
+        'z', 'a', 'q', 'e', 'tab', 'r', '', '', 'h', 'f', 'g', 't', 'l', 'j', 'k', 'i'];
+    window.EJS_defaultControls = Object.fromEntries(Array.from({ length: 4 }, (_, player) => [
+        player, Object.fromEntries(buttons.map((value2, input) => [
+            input, { value: player === 0 ? keys[input] : '', value2 }
+        ]))
+    ]));
     window.EJS_Buttons = Object.fromEntries([
         'playPause', 'restart', 'mute', 'settings', 'fullscreen', 'saveState',
         'loadState', 'screenRecord', 'gamepad', 'cheat', 'volume', 'saveSavFiles',
         'loadSavFiles', 'quickSave', 'quickLoad', 'screenshot', 'cacheManager', 'exitEmulation'
     ].map(name => [name, false]));
+    window.EJS_Buttons.gamepad = new URLSearchParams(location.search).get('arcade') !== '1';
     window.EJS_disableAutoLang = false;
     window.EJS_ready = () => notify('ready');
     window.addEventListener('error', () => notify('error'));
-    window.addEventListener('unhandledrejection', () => notify('error'));
+    window.addEventListener('unhandledrejection', event => {
+        // Browser permissions (wake lock, autoplay, etc.) are optional. A denied
+        // permission must not unload an otherwise working emulator.
+        const reason = event.reason;
+        if (reason?.name === 'NotAllowedError' || /wake.?lock|autoplay|user gesture/i.test(reason?.message || String(reason))) return;
+        notify('error');
+    });
     const loader = document.createElement('script');
     loader.src = `${window.EJS_pathtodata}loader.js`;
     loader.onerror = () => notify('error');

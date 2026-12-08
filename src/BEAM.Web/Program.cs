@@ -13,6 +13,8 @@ builder.Services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("postgres");
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 builder.Services.AddSingleton<GameAssetStore>();
+builder.Services.AddSingleton<LocalGameCatalog>();
+builder.Services.AddSingleton<GameCategoryStore>();
 
 var app = builder.Build();
 

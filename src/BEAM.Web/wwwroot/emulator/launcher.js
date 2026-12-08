@@ -69,6 +69,7 @@
             frame.hidden = false;
             document.body.classList.add('playing');
             frame.src = savedGame ? `runtime.html?game=${encodeURIComponent(gameId)}` : `runtime.html?rom=${encodeURIComponent(url)}`;
+            if (arcade) frame.src += '&arcade=1';
             retry.textContent = savedGame ? 'Restart game' : 'Choose another ROM / restart';
             status.textContent = 'Loading EmulatorJS…';
             timer = setTimeout(() => { status.textContent = 'Loading is taking longer than expected. Check your connection and game compatibility, then restart.'; }, 120000);
@@ -78,7 +79,9 @@
         if (event.origin !== location.origin || event.source !== frame.contentWindow || event.data?.type !== 'beam-emulator') return;
         if (event.data.state === 'ready') {
             clearTimeout(timer);
-            status.textContent = 'Emulator ready. Starting game; configure controls in its menu.';
+            frame.focus();
+            frame.contentWindow?.focus();
+            status.textContent = 'Emulator ready. Press a controller button to connect. D-pad moves, Start starts, and Select / Back inserts a coin in arcade games. Use Controls to remap.';
         } else if (event.data.state === 'error') {
             clearTimeout(timer);
             if (arcade) reset();

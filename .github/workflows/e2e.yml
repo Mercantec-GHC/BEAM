@@ -1,0 +1,69 @@
+name: BEAM CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: beam-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  backend:
+    name: .NET build and ROM detection
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build BEAM.slnx --configuration Release
+      - run: dotnet run --project tests/RomDetection/RomDetection.csproj --configuration Release
+  e2e:
+    name: Browser end-to-end tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      COMPOSE_PROJECT_NAME: beam-e2e
+      POSTGRES_PASSWORD: local-e2e-only
+      BEAM_WEB_PORT: 18080
+      BEAM_POSTGRES_PORT: 15432
+      BEAM_DASHBOARD_PORT: 18888
+      BEAM_TEST_URL: http://localhost:18080
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Start isolated application and database
+        run: |
+          docker compose up --build -d
+          for attempt in $(seq 1 90); do
+            if curl --fail --silent "$BEAM_TEST_URL/health"; then exit 0; fi
+            echo "Waiting for readiness ($attempt/90)"
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - run: npm test
+      - run: npm run test:e2e
+      - name: Collect container logs
+        if: always()
+        run: |
+          mkdir -p test-results
+          docker compose logs --no-color > test-results/compose.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-results
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+      - name: Remove isolated test stack
+        if: always()
+        run: docker compose down --volumes

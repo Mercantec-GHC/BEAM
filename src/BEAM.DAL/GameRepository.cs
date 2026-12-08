@@ -42,7 +42,27 @@ public sealed class GameRepository(IDbContextFactory<BeamDbContext> factory)
             throw new ArgumentException("Enter a game name of up to 120 characters.", nameof(name));
 
         await using var db = await factory.CreateDbContextAsync();
-        db.Games.Add(new Game { Name = name });
+        db.Games.Add(new Game { Name = name, Categories = "" });
+        await db.SaveChangesAsync();
+    }
+
+    public async Task UpdateAsync(Game edited)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        var game = await db.Games.SingleAsync(game => game.Id == edited.Id);
+        game.Name = edited.Name.Trim();
+        game.Categories = edited.Categories;
+        game.ControlNotes = edited.ControlNotes;
+        if (game.EmulatorCore is null) game.LaunchPath = edited.LaunchPath;
+        await db.SaveChangesAsync();
+    }
+
+    public async Task RemoveCategoryAsync(string id)
+    {
+        await using var db = await factory.CreateDbContextAsync();
+        foreach (var game in await db.Games.ToListAsync())
+            game.Categories = string.Join(',', game.Categories.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Where(category => !category.Equals(id, StringComparison.OrdinalIgnoreCase)));
         await db.SaveChangesAsync();
     }
 

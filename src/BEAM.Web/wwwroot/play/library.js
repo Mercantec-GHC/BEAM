@@ -26,8 +26,8 @@ async function update(type) {
     } catch (error) { status.textContent = error.message; }
     finally { download.disabled = remove.disabled = false; }
 }
-download.onclick = () => update('DOWNLOAD_DODGE');
-remove.onclick = () => update('REMOVE_DODGE');
+if (download) download.onclick = () => update('DOWNLOAD_DODGE');
+if (remove) remove.onclick = () => update('REMOVE_DODGE');
 (async () => {
     if (!('serviceWorker' in navigator) || !window.isSecureContext) {
         status.textContent = 'Offline downloads require HTTPS (or localhost on this computer).';
@@ -35,7 +35,8 @@ remove.onclick = () => update('REMOVE_DODGE');
     }
     const registration = await navigator.serviceWorker.ready;
     worker = registration.active;
-    await update('STATUS');
+    if (download) await update('STATUS');
+    else status.textContent = 'Library ready';
 })();
 let installPrompt;
 window.addEventListener('beforeinstallprompt', event => {
@@ -44,3 +45,4 @@ window.addEventListener('beforeinstallprompt', event => {
 document.querySelector('#install').onclick = async () => {
     await installPrompt.prompt(); installPrompt = null; document.querySelector('#install').hidden = true;
 };
+
