@@ -550,6 +550,22 @@ MonoBehaviour:
     visualScale: 4.615385
     visualOffset: {x: 0.253846, y: -0.184615}
     bodySize: {x: 0.9, y: 2.4}
+    attackDamage: 5
+    attackFramesPerSecond: 12
+    attackRecovery: 0.5
+    burnTicks: 0
+    burnTickDamage: 1
+    burnInterval: 0.6
+    swingSound:
+      clip: {fileID: 8300000, guid: 68e54ec28d8e46abadd89030047875ed, type: 3}
+      startTime: 0
+      duration: 0.34
+      volume: 0.65
+    hitSound:
+      clip: {fileID: 8300000, guid: e6103537b6b549689af9bbdfea585ae3, type: 3}
+      startTime: 0
+      duration: 1.15
+      volume: 0.65
   - displayName: Hero Knight 2
     icon: {fileID: -800419511792465016, guid: 78ac1f8fbd1327c47b76548f391dda9f, type: 3}
     fullBodyPreview: {fileID: 2139900001, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
@@ -880,6 +896,22 @@ MonoBehaviour:
     visualScale: 6.153846
     visualOffset: {x: 0, y: -0.4}
     bodySize: {x: 0.9, y: 2.4}
+    attackDamage: 5
+    attackFramesPerSecond: 12
+    attackRecovery: 0.5
+    burnTicks: 0
+    burnTickDamage: 1
+    burnInterval: 0.6
+    swingSound:
+      clip: {fileID: 8300000, guid: 772f65463d50417ba0ecf8c633fa2046, type: 3}
+      startTime: 0
+      duration: 0.37
+      volume: 0.65
+    hitSound:
+      clip: {fileID: 8300000, guid: 7cef2e85300b4002882968e220326ca9, type: 3}
+      startTime: 0
+      duration: 1.1
+      volume: 0.65
   - displayName: Evil Wizard 3
     icon: {fileID: 1692068852113482429, guid: 93d8260f4a2cefb43bb46127366f9a81, type: 3}
     fullBodyPreview: {fileID: 2139900002, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
@@ -1503,6 +1535,22 @@ MonoBehaviour:
     visualScale: 4.528302
     visualOffset: {x: -0.158491, y: 0.022642}
     bodySize: {x: 0.9, y: 2.4}
+    attackDamage: 12
+    attackFramesPerSecond: 7
+    attackRecovery: 2.1
+    burnTicks: 0
+    burnTickDamage: 1
+    burnInterval: 0.6
+    swingSound:
+      clip: {fileID: 8300000, guid: 5de1ba90c2594403860237aee42939d4, type: 3}
+      startTime: 0
+      duration: 1.1
+      volume: 0.65
+    hitSound:
+      clip: {fileID: 8300000, guid: 3966c3e00bb0409ab36427c7f392e670, type: 3}
+      startTime: 0
+      duration: 1.1
+      volume: 0.65
   - displayName: Evil Wizard
     icon: {fileID: 2239746214822984109, guid: 81f7f4a85be4d754b83f7b698a5e32c7, type: 3}
     fullBodyPreview: {fileID: 2139900003, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
@@ -4949,3 +4997,19 @@ MonoBehaviour:
     visualScale: 4.363636
     visualOffset: {x: 0.087273, y: -0.109091}
     bodySize: {x: 0.9, y: 2.4}
+    attackDamage: 7
+    attackFramesPerSecond: 9
+    attackRecovery: 1.05
+    burnTicks: 3
+    burnTickDamage: 1
+    burnInterval: 0.6
+    swingSound:
+      clip: {fileID: 8300000, guid: bcd655c6d7aa4be2a3718ae909cea35c, type: 3}
+      startTime: 0
+      duration: 1.1
+      volume: 0.65
+    hitSound:
+      clip: {fileID: 8300000, guid: d4545c24336942d28f15cca79e395fda, type: 3}
+      startTime: 0
+      duration: 1.1
+      volume: 0.65

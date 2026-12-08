@@ -15,6 +15,7 @@ public class FightSetup : MonoBehaviour
     public Vector2 arenaCenter = new Vector2(0, -0.5f);
     public Vector2 arenaSize = new Vector2(23, 12);
     public SpriteRenderer arenaGround;
+    [Min(0.1f)] public float fighterScale = 1.2f;
     private float groundTop;
 
     private readonly Color[] characterColors = { Color.green, Color.red, Color.magenta, Color.cyan };
@@ -60,7 +61,13 @@ public class FightSetup : MonoBehaviour
         FighterVisual visual = player.GetComponentInParent<FighterVisual>();
         if (visual != null) visual.Configure(definition);
         PlayerMovement movement = player.GetComponentInParent<PlayerMovement>();
-        if (movement != null && definition != null) movement.ConfigureBody(definition.bodySize);
+        if (movement != null && definition != null)
+        {
+            movement.ConfigureBody(definition.bodySize);
+            movement.transform.localScale = new Vector3(fighterScale, fighterScale, 1);
+            PlayerHealth health = movement.GetComponent<PlayerHealth>();
+            if (health != null) health.ConfigureCombat(definition);
+        }
     }
 
     private void ApplyIcon(Image image, int character)

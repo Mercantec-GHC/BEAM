@@ -17,6 +17,14 @@ public static class PlayerControls
     public static bool Random(int player) => (player == 0 ? Keys?.sKey.wasPressedThisFrame : Keys?.downArrowKey.wasPressedThisFrame) == true ||
         (player == 0 && Pad != null && Pad.dpad.down.wasPressedThisFrame);
     public static bool Escape => Keys?.escapeKey.wasPressedThisFrame == true;
+    public static bool Up(int player) => (player == 0 ? Keys?.wKey.wasPressedThisFrame : Keys?.upArrowKey.wasPressedThisFrame) == true ||
+        (player == 0 && Pad != null && (Pad.dpad.up.wasPressedThisFrame || Pad.leftStick.up.wasPressedThisFrame));
+    public static bool Down(int player) => (player == 0 ? Keys?.sKey.wasPressedThisFrame : Keys?.downArrowKey.wasPressedThisFrame) == true ||
+        (player == 0 && Pad != null && (Pad.dpad.down.wasPressedThisFrame || Pad.leftStick.down.wasPressedThisFrame));
+    public static bool MenuUp => Keys?.wKey.wasPressedThisFrame == true ||
+        (Pad != null && (Pad.dpad.up.wasPressedThisFrame || Pad.leftStick.up.wasPressedThisFrame));
+    public static bool MenuDown => Keys?.sKey.wasPressedThisFrame == true ||
+        (Pad != null && (Pad.dpad.down.wasPressedThisFrame || Pad.leftStick.down.wasPressedThisFrame));
     public static bool ControllerBack => Pad != null && Pad.buttonEast.wasPressedThisFrame;
     public static bool Continue => Confirm(0) || Confirm(1) || (Pad != null && Pad.startButton.wasPressedThisFrame);
     public static bool ControllerStart => Pad != null && (Pad.buttonSouth.wasPressedThisFrame || Pad.buttonEast.wasPressedThisFrame ||

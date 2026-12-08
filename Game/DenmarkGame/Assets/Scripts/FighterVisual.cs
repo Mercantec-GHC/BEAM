@@ -17,7 +17,9 @@ public class FighterVisual : MonoBehaviour
     private readonly Collider2D[] contacts = new Collider2D[8];
 
     public float AttackDuration => character != null && character.attack != null && character.attack.Length > 0
-        ? character.attack.Length / character.framesPerSecond : 0.5f;
+        ? character.attack.Length / character.attackFramesPerSecond : 0.5f;
+    public float DeathDuration => character != null && character.death != null
+        ? character.death.Length / character.framesPerSecond : 0.8f;
 
     public void Configure(CharacterRoster.Character definition)
     {
@@ -51,7 +53,7 @@ public class FighterVisual : MonoBehaviour
         else if (Time.time < attackUntil)
         {
             frames = character.attack;
-            displayedAttackFrame = Mathf.FloorToInt((Time.time - attackStarted) * character.framesPerSecond);
+            displayedAttackFrame = Mathf.FloorToInt((Time.time - attackStarted) * character.attackFramesPerSecond);
             loop = false;
         }
         else if (!movement.IsGrounded)

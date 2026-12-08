@@ -15,11 +15,23 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 standingSize;
     private bool jumpRequested;
     private bool crouchHeld;
+    private float knockbackSpeed;
+    private float knockbackUntil;
+    public bool IsKnockedBack => Time.time < knockbackUntil;
+
+    public void ApplyKnockback(float direction, float speed = 3.5f, float duration = 0.18f)
+    {
+        if (ControlsLocked || (health != null && health.IsDead)) return;
+        knockbackSpeed = Mathf.Sign(direction) * speed;
+        knockbackUntil = Time.time + duration;
+        jumpRequested = false;
+    }
     public float HorizontalInput { get; private set; }
     public float VerticalSpeed => rb != null ? rb.linearVelocity.y : 0;
     public bool IsGrounded { get; private set; }
     public bool IsCrouching { get; private set; }
     public int Facing { get; private set; } = 1;
+    public bool ControlsLocked { get; set; }
 
     private void Awake()
     {
@@ -42,7 +54,7 @@ public class PlayerMovement : MonoBehaviour
     {
         HorizontalInput = 0;
         crouchHeld = false;
-        if (health != null && health.IsDead) { jumpRequested = false; return; }
+        if (ControlsLocked || (health != null && health.IsDead)) { jumpRequested = false; return; }
         int player = isPlayer2 ? 1 : 0;
         HorizontalInput = PlayerControls.Move(player);
         crouchHeld = PlayerControls.Crouch(player);
@@ -57,7 +69,7 @@ public class PlayerMovement : MonoBehaviour
             new Vector2(bounds.size.x * 0.8f, 0.12f), 0, groundLayer) != null;
         if (opponent != null && Mathf.Abs(opponent.position.x - transform.position.x) > 0.05f)
             Facing = opponent.position.x > transform.position.x ? 1 : -1;
-        bool dead = health != null && health.IsDead;
+        bool dead = ControlsLocked || (health != null && health.IsDead);
         bool crouch = crouchHeld && IsGrounded && !dead;
         if (IsCrouching && !crouch)
         {
@@ -69,8 +81,9 @@ public class PlayerMovement : MonoBehaviour
         IsCrouching = crouch;
         body.size = new Vector2(standingSize.x, standingSize.y * (crouch ? 0.55f : 1));
         body.offset = new Vector2(0, crouch ? -standingSize.y * 0.225f : 0);
-        rb.linearVelocity = new Vector2(dead || crouch ? 0 : HorizontalInput * moveSpeed, rb.linearVelocity.y);
-        if (jumpRequested && IsGrounded && !crouch && !dead)
+        float speed = dead ? 0 : IsKnockedBack ? knockbackSpeed : crouch ? 0 : HorizontalInput * moveSpeed;
+        rb.linearVelocity = new Vector2(speed, rb.linearVelocity.y);
+        if (jumpRequested && IsGrounded && !crouch && !dead && !IsKnockedBack)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             IsGrounded = false;
