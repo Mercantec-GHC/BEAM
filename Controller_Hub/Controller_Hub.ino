@@ -1,5 +1,5 @@
-#include <Wire.h>
-#include <HID.h>
+#include <Wire.h> // this is for I2C
+#include <HID.h> // this is for delivering inputs to a computer over USB
 #include "tusb.h"
 
 const uint8_t PLAYER_COUNT = 2;   // number of gamepads the PC sees
@@ -39,12 +39,32 @@ const uint8_t REPORT_ID_INDEX = 7;
 
 // static const uint8_t REPORT_DESCRIPTOR[] = { GAMEPAD_DESC(1), GAMEPAD_DESC(2) };
 
+
+
+// The HID descriptor tells the PC that each report is 3 bytes: 
+// - 8 button bits
+// - then a signed byte for X 
+// - then a signed byte for Y.
+
+// __attribute__((packed)) stops the compiler from adding padding bytes. 
+// These fields are all single bytes, so there wouldn't be any padding today. 
+// The attribute protects the layout if someone adds a 16-bit field later.
 struct __attribute__((packed)) GamepadReport {
   uint8_t buttons;  // bit n = button n+1
   int8_t x;          // -127 left .. 127 right
   int8_t y;          // -127 up .. 127 down
 };
 
+
+// This struct holds no data.
+// It only exists so its constructor runs. 
+
+// Because descriptorRegistration is a global object, its constructor runs during startup, 
+// before setup() and before the PC sees the USB device (USB enumeration). 
+
+// Arduino's HID library needs the descriptors added by then.
+// If you added them in setup(), the PC could already have read the device description without them. 
+// This is a common Arduino pattern.
 struct DescriptorRegistration {
   DescriptorRegistration() {
     for (uint8_t p = 0; p < PLAYER_COUNT; p++) { // for each player
@@ -59,6 +79,11 @@ struct DescriptorRegistration {
 
 #define EXP_PIN(exp, pin) (uint8_t)(((exp) << 3) | (pin)) // macro for finding the pin number in the expander
 
+
+// It puts one player's pins in one place, 
+// so PLAYER_PINS reads like a wiring table and updateReports() can use pins.left 
+// instead of an unlabelled index like pins[2]. 
+// Supporting more players means adding another row.
 struct PlayerPins { uint8_t up, down, left, right; uint8_t buttons[BUTTONS_PER_PLAYER]; };
 
 const PlayerPins PLAYER_PINS[PLAYER_COUNT] = {
@@ -79,8 +104,10 @@ void readExpanders() {
   }
 }
 
+// Returns the state of the given pin: true if grounded (pressed), false otherwise.
 bool isPressed(uint8_t p) { return (expanderStates[p >> 3] & (1 << (p & 7))) == 0; }
 
+// Returns -127 if neg is pressed, 127 if pos is pressed, 0 if both or neither are pressed.
 int8_t axis(bool neg, bool pos) { return neg == pos ? 0 : (neg ? -127 : 127); }
 
 void updateReports() {
@@ -96,25 +123,28 @@ void updateReports() {
 }
 
 void sendChangedReports() {
-  for (uint8_t p = 0; p < PLAYER_COUNT; p++) {
+  for (uint8_t p = 0; p < PLAYER_COUNT; p++) { // iterate over all players
+    // skip if report hasn't changed
     if (memcmp(&currentReports[p], &sentReports[p], sizeof(GamepadReport)) == 0) continue;
+    // stop if HID is not ready
     if (!tud_hid_ready()) return;
+    // send report and update sentReports if successful
     if (tud_hid_report(p + 1, &currentReports[p], sizeof(GamepadReport))) sentReports[p] = currentReports[p];
   }
 }
 
 void setup() {
-  Wire.begin();
+  Wire.begin(); // initialize I2C bus
   for (uint8_t i = 0; i < EXPANDER_COUNT; i++) {  // all pins HIGH = inputs with pull-ups
-    Wire.beginTransmission(EXPANDER_ADDRESSES[i]);
-    Wire.write(0xFF);
-    Wire.endTransmission();
+    Wire.beginTransmission(EXPANDER_ADDRESSES[i]); // start communication with expander
+    Wire.write(0xFF); // set all pins HIGH (inputs with pull-ups)
+    Wire.endTransmission(); // end communication
   }
 }
 
 void loop() {
-  readExpanders();
-  updateReports();
-  sendChangedReports();
-  delay(1);
+  readExpanders(); // read the state of all expanders over I2C
+  updateReports(); // update the current reports based on the expander states
+  sendChangedReports(); // send reports that have changed since last sent
+  delay(1); // small delay to avoid overwhelming the I2C bus and USB HID
 }
