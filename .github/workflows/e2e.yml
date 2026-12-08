@@ -11,7 +11,7 @@ concurrency:
 jobs:
   backend:
     name: .NET build and ROM detection
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
       - run: dotnet run --project tests/RomDetection/RomDetection.csproj --configuration Release
   e2e:
     name: Browser end-to-end tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       COMPOSE_PROJECT_NAME: beam-e2e
@@ -67,5 +67,3 @@ jobs:
       - name: Remove isolated test stack
         if: always()
         run: docker compose down --volumes
-
-
