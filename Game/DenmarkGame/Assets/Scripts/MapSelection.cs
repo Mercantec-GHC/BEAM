@@ -20,7 +20,7 @@ public class MapSelection : MonoBehaviour
 
     private readonly int[] choices = { 0, 0 };
     private readonly int[] votes = { -1, -1 };
-    private readonly Outline[] borders = new Outline[5];
+    private readonly SelectionBorder[] borders = new SelectionBorder[5];
     private int activePlayer;
     private int readyFrame;
     private bool bothReady;
@@ -36,12 +36,15 @@ public class MapSelection : MonoBehaviour
 
         for (int i = 0; i < mapButtons.Length; i++)
         {
-            if (mapButtons[i] == null || (borders[i] = mapButtons[i].GetComponent<Outline>()) == null)
+            if (mapButtons[i] == null)
             {
                 SetupError();
                 return;
             }
+            borders[i] = mapButtons[i].GetComponentInChildren<SelectionBorder>(true);
             mapButtons[i].navigation = new Navigation { mode = Navigation.Mode.None };
+            Outline oldBorder = mapButtons[i].GetComponent<Outline>();
+            if (oldBorder != null) oldBorder.enabled = false;
             mapButtons[i].transition = Selectable.Transition.None;
         }
         if (selectedPanel != null) selectedPanel.SetActive(false);
@@ -51,19 +54,19 @@ public class MapSelection : MonoBehaviour
 
     private void SetupError()
     {
-        Debug.LogError("MapSelection: assign the five buttons (each with an Outline), MapPreview and selection title on Canvas.", this);
+        Debug.LogError("MapSelection: assign the five buttons (each with a SelectionBorder child), MapPreview and selection title on Canvas.", this);
         enabled = false;
     }
 
     private void Update()
     {
-        Keyboard keys = Keyboard.current;
-        if (keys == null || loading) return;
 
-        if (keys.escapeKey.wasPressedThisFrame) { GoBack(); return; }
+        if (loading) return;
+
+        if (PlayerControls.Escape) { GoBack(); return; }
         bool cancelled = false;
-        if (keys.wKey.wasPressedThisFrame && votes[0] >= 0) { votes[0] = -1; cancelled = true; }
-        if (keys.upArrowKey.wasPressedThisFrame && votes[1] >= 0) { votes[1] = -1; cancelled = true; }
+        if (PlayerControls.Cancel(0) && votes[0] >= 0) { votes[0] = -1; cancelled = true; }
+        if (PlayerControls.Cancel(1) && votes[1] >= 0) { votes[1] = -1; cancelled = true; }
         if (cancelled)
         {
             bothReady = false;
@@ -72,17 +75,18 @@ public class MapSelection : MonoBehaviour
             return;
         }
 
+        if (PlayerControls.ControllerBack && votes[0] < 0) { GoBack(); return; }
         if (bothReady)
         {
             if (Time.frameCount > readyFrame &&
-                (keys.digit1Key.wasPressedThisFrame || keys.digit2Key.wasPressedThisFrame))
+                PlayerControls.Continue)
                 StartFight();
             return;
         }
 
-        bool left = activePlayer == 0 ? keys.aKey.wasPressedThisFrame : keys.leftArrowKey.wasPressedThisFrame;
-        bool right = activePlayer == 0 ? keys.dKey.wasPressedThisFrame : keys.rightArrowKey.wasPressedThisFrame;
-        bool confirm = activePlayer == 0 ? keys.digit1Key.wasPressedThisFrame : keys.digit2Key.wasPressedThisFrame;
+        bool left = PlayerControls.Left(activePlayer);
+        bool right = PlayerControls.Right(activePlayer);
+        bool confirm = PlayerControls.Confirm(activePlayer);
 
         // Cycle through Map 1, Map 2, Map 3, Map 4, Random, then wrap around.
         int choice = choices[activePlayer];
@@ -118,10 +122,10 @@ public class MapSelection : MonoBehaviour
         for (int i = 0; i < borders.Length; i++)
         {
             // P1's confirmed border remains visible while P2 browses.
-            bool first = votes[0] >= 0 && choices[0] == i;
-            bool second = activePlayer == 1 && choices[1] == i;
-            borders[i].enabled = bothReady ? SelectedMap == i : activePlayer == 0 ? choices[0] == i : first || second;
-            borders[i].effectColor = bothReady ? Color.green : first && second ? Color.magenta : second ? Color.cyan : Color.yellow;
+            bool first = (votes[0] >= 0 || activePlayer == 0) && choices[0] == i;
+            bool second = (votes[1] >= 0 || activePlayer == 1) && choices[1] == i;
+            if (borders[i] != null)
+                borders[i].SetPlayers(bothReady ? SelectedMap == i : first, bothReady ? SelectedMap == i : second);
         }
     }
 

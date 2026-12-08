@@ -11,17 +11,29 @@ public class IntroScreen : MonoBehaviour
 
     private void OnEnable()
     {
+        if (startAction == null || startAction.action == null) return;
         startAction.action.performed += StartGame;
         startAction.action.Enable();
     }
 
     private void OnDisable()
     {
+        if (startAction == null || startAction.action == null) return;
         startAction.action.performed -= StartGame;
         startAction.action.Disable();
     }
 
     private void StartGame(InputAction.CallbackContext context)
+    {
+        LoadNextScene();
+    }
+
+    private void Update()
+    {
+        if (PlayerControls.ControllerStart) LoadNextScene();
+    }
+
+    private void LoadNextScene()
     {
         if (loading)
             return;

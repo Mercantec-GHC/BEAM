@@ -4,94 +4,85 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     public bool isPlayer2;
-
     public float moveSpeed = 6f;
     public float jumpForce = 12f;
     public LayerMask groundLayer;
-
+    public Transform opponent;
+    public Vector2 horizontalLimits = new Vector2(-11, 11);
     private Rigidbody2D rb;
-    private Collider2D bodyCollider;
-
-    private float moveInput;
+    private CapsuleCollider2D body;
+    private PlayerHealth health;
+    private Vector2 standingSize;
     private bool jumpRequested;
+    private bool crouchHeld;
+    public float HorizontalInput { get; private set; }
+    public float VerticalSpeed => rb != null ? rb.linearVelocity.y : 0;
+    public bool IsGrounded { get; private set; }
+    public bool IsCrouching { get; private set; }
+    public int Facing { get; private set; } = 1;
 
-    void Awake()
+    private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        bodyCollider = GetComponent<Collider2D>();
+        body = GetComponent<CapsuleCollider2D>();
+        health = GetComponent<PlayerHealth>();
+        ConfigureBody(body.size);
+        Facing = isPlayer2 ? -1 : 1;
     }
 
-    void Update()
+    public void ConfigureBody(Vector2 size)
     {
-        Keyboard keyboard = Keyboard.current;
+        if (body == null) body = GetComponent<CapsuleCollider2D>();
+        standingSize = size;
+        body.size = size;
+        body.offset = Vector2.zero;
+    }
 
-        if (keyboard == null)
-            return;
-
-        // Choose controls for this player.
-        bool leftPressed;
-        bool rightPressed;
-        bool jumpPressed;
-
-        if (isPlayer2)
-        {
-            leftPressed = keyboard.leftArrowKey.isPressed;
-            rightPressed = keyboard.rightArrowKey.isPressed;
-            jumpPressed = keyboard.upArrowKey.wasPressedThisFrame;
-        }
-        else
-        {
-            leftPressed = keyboard.aKey.isPressed;
-            rightPressed = keyboard.dKey.isPressed;
-            jumpPressed = keyboard.wKey.wasPressedThisFrame;
-        }
-
-        moveInput = 0f;
-
-        if (leftPressed)
-            moveInput -= 1f;
-
-        if (rightPressed)
-            moveInput += 1f;
-
-        if (jumpPressed)
+    private void Update()
+    {
+        HorizontalInput = 0;
+        crouchHeld = false;
+        if (health != null && health.IsDead) { jumpRequested = false; return; }
+        int player = isPlayer2 ? 1 : 0;
+        HorizontalInput = PlayerControls.Move(player);
+        crouchHeld = PlayerControls.Crouch(player);
+        if (PlayerControls.Jump(player))
             jumpRequested = true;
     }
 
-    void FixedUpdate()
+    private void FixedUpdate()
     {
-        Bounds bounds = bodyCollider.bounds;
-
-        Vector2 feetPosition = new Vector2(
-            bounds.center.x,
-            bounds.min.y - 0.05f
-        );
-
-        Vector2 feetSize = new Vector2(
-            bounds.size.x * 0.8f,
-            0.15f
-        );
-
-        bool isGrounded = Physics2D.OverlapBox(
-            feetPosition,
-            feetSize,
-            0f,
-            groundLayer
-        ) != null;
-
-        rb.linearVelocity = new Vector2(
-            moveInput * moveSpeed,
-            rb.linearVelocity.y
-        );
-
-        if (jumpRequested && isGrounded)
+        Bounds bounds = body.bounds;
+        IsGrounded = Physics2D.OverlapBox(new Vector2(bounds.center.x, bounds.min.y - 0.04f),
+            new Vector2(bounds.size.x * 0.8f, 0.12f), 0, groundLayer) != null;
+        if (opponent != null && Mathf.Abs(opponent.position.x - transform.position.x) > 0.05f)
+            Facing = opponent.position.x > transform.position.x ? 1 : -1;
+        bool dead = health != null && health.IsDead;
+        bool crouch = crouchHeld && IsGrounded && !dead;
+        if (IsCrouching && !crouch)
         {
-            rb.linearVelocity = new Vector2(
-                rb.linearVelocity.x,
-                jumpForce
-            );
+            // Do not stand up inside a platform.
+            Vector2 head = (Vector2)transform.position + new Vector2(0, standingSize.y * 0.275f);
+            if (Physics2D.OverlapBox(head, new Vector2(standingSize.x * 0.9f, standingSize.y * 0.4f), 0, groundLayer) != null)
+                crouch = true;
         }
-
+        IsCrouching = crouch;
+        body.size = new Vector2(standingSize.x, standingSize.y * (crouch ? 0.55f : 1));
+        body.offset = new Vector2(0, crouch ? -standingSize.y * 0.225f : 0);
+        rb.linearVelocity = new Vector2(dead || crouch ? 0 : HorizontalInput * moveSpeed, rb.linearVelocity.y);
+        if (jumpRequested && IsGrounded && !crouch && !dead)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            IsGrounded = false;
+        }
+        // Keep the complete body inside the arena, including after physics pushes.
+        float halfWidth = body.bounds.extents.x;
+        float minX = horizontalLimits.x + halfWidth;
+        float maxX = horizontalLimits.y - halfWidth;
+        float x = Mathf.Clamp(rb.position.x, minX, maxX);
+        if (x != rb.position.x) rb.position = new Vector2(x, rb.position.y);
+        float nextX = Mathf.Clamp(x + rb.linearVelocity.x * Time.fixedDeltaTime, minX, maxX);
+        rb.linearVelocity = new Vector2((nextX - x) / Time.fixedDeltaTime, rb.linearVelocity.y);
         jumpRequested = false;
     }
 }

@@ -1,0 +1,4951 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 853785783a18477eae00f60c46654dc4, type: 3}
+  m_Name: CharacterRoster
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterRoster
+  characters:
+  - displayName: Martial Hero
+    icon: {fileID: 6377658591315935039, guid: 5ccaac12f513cf04e99e63928aeffc53, type: 3}
+    fullBodyPreview: {fileID: 2139900000, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    previewIdle:
+    - {fileID: 2139910000, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    - {fileID: 2139910001, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    - {fileID: 2139910002, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    - {fileID: 2139910003, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    - {fileID: 2139910004, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    - {fileID: 2139910005, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    - {fileID: 2139910006, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    - {fileID: 2139910007, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    idleSprite: {fileID: 4723107735738678597, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    idle:
+    - {fileID: 4723107735738678597, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    - {fileID: -7385789195546760866, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    - {fileID: 3234629978573100161, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    - {fileID: 6373048116405451881, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    - {fileID: 7264182050183361747, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    - {fileID: -2834552850196481573, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    - {fileID: 3278449094680734212, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    - {fileID: 3384493420599841878, guid: 0bd97e23f8b532a4f8969605a3b00a4e, type: 3}
+    run:
+    - {fileID: 4944230376442633554, guid: 02be9b757efc1074bb374de531df0219, type: 3}
+    - {fileID: -2274363484027164459, guid: 02be9b757efc1074bb374de531df0219, type: 3}
+    - {fileID: 8284087734974297348, guid: 02be9b757efc1074bb374de531df0219, type: 3}
+    - {fileID: 5304202850863732263, guid: 02be9b757efc1074bb374de531df0219, type: 3}
+    - {fileID: 2833043080597125133, guid: 02be9b757efc1074bb374de531df0219, type: 3}
+    - {fileID: -2217414122262695004, guid: 02be9b757efc1074bb374de531df0219, type: 3}
+    - {fileID: -4440497016933152808, guid: 02be9b757efc1074bb374de531df0219, type: 3}
+    - {fileID: 8676454946275842879, guid: 02be9b757efc1074bb374de531df0219, type: 3}
+    jump:
+    - {fileID: 7460046300004610927, guid: efffe4e87e655434db7d78f603ef99bf, type: 3}
+    - {fileID: 7034338576483803127, guid: efffe4e87e655434db7d78f603ef99bf, type: 3}
+    fall:
+    - {fileID: -5966621866309598838, guid: ab9c6780bd1ac3c4fb318722a17a5862, type: 3}
+    - {fileID: -2069157278089061004, guid: ab9c6780bd1ac3c4fb318722a17a5862, type: 3}
+    attack:
+    - {fileID: 6934013284892070054, guid: c50b517797d93614aac4ca58aaf97355, type: 3}
+    - {fileID: -7957278214813060823, guid: c50b517797d93614aac4ca58aaf97355, type: 3}
+    - {fileID: 1409549213185883415, guid: c50b517797d93614aac4ca58aaf97355, type: 3}
+    - {fileID: 4976274401295337057, guid: c50b517797d93614aac4ca58aaf97355, type: 3}
+    - {fileID: -5639509438907974925, guid: c50b517797d93614aac4ca58aaf97355, type: 3}
+    - {fileID: 452926297546027425, guid: c50b517797d93614aac4ca58aaf97355, type: 3}
+    attackHitboxes:
+    - regions: []
+    - regions: []
+    - regions: []
+    - regions: []
+    - regions:
+      - serializedVersion: 2
+        x: 0.04
+        y: 0.46
+        width: 0.26
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.05
+        y: 0.45
+        width: 0.44
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.11
+        y: 0.44
+        width: 0.56
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.16
+        y: 0.43
+        width: 0.66
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.18
+        y: 0.42
+        width: 0.72
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.17
+        y: 0.41
+        width: 0.74
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.16
+        y: 0.4
+        width: 0.76
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.15
+        y: 0.39
+        width: 0.78
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.14
+        y: 0.38
+        width: 0.8
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.13
+        y: 0.37
+        width: 0.81
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.12
+        y: 0.36
+        width: 0.82
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.11
+        y: 0.35
+        width: 0.83
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.1
+        y: 0.34
+        width: 0.84
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.09
+        y: 0.33
+        width: 0.84
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.08
+        y: 0.32
+        width: 0.85
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.07
+        y: 0.31
+        width: 0.85
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.06
+        y: 0.3
+        width: 0.86
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.05
+        y: 0.29
+        width: 0.86
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.04
+        y: 0.28
+        width: 0.86
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.03
+        y: 0.27
+        width: 0.86
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.02
+        y: 0.26
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.18
+        y: 0.26
+        width: 0.66
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.28
+        y: 0.25
+        width: 0.57
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: 0.24
+        width: 0.54
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.36
+        y: 0.23
+        width: 0.5
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.38
+        y: 0.22
+        width: 0.49
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.42
+        y: 0.21
+        width: 0.45
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: 0.2
+        width: 0.45
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: 0.19
+        width: 0.42
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: 0.18
+        width: 0.41
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.17
+        width: 0.4
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: 0.16
+        width: 0.39
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: 0.15
+        width: 0.38
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: 0.14
+        width: 0.37
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.13
+        width: 0.36
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: 0.11
+        width: 0.35
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.08
+        width: 0.32
+        height: 0.03
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.07
+        width: 0.31
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: 0.06
+        width: 0.3
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: 0.05
+        width: 0.29
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: 0.03
+        width: 0.28
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.02
+        width: 0.28
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.01
+        width: 0.27
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: 0
+        width: 0.26
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: -0.01
+        width: 0.25
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.02
+        width: 0.26
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.03
+        width: 0.24
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: -0.04
+        width: 0.24
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: -0.05
+        width: 0.23
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: -0.06
+        width: 0.23
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: -0.07
+        width: 0.22
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: -0.08
+        width: 0.21
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.09
+        width: 0.21
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: -0.1
+        width: 0.2
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: -0.11
+        width: 0.2
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.42
+        y: -0.12
+        width: 0.18
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.38
+        y: -0.13
+        width: 0.19
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.36
+        y: -0.14
+        width: 0.18
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: -0.15
+        width: 0.19
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.28
+        y: -0.16
+        width: 0.17
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.18
+        y: -0.17
+        width: 0.21
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.04
+        y: -0.18
+        width: 0.26
+        height: 0.01
+    - regions:
+      - serializedVersion: 2
+        x: 0.04
+        y: 0.46
+        width: 0.26
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.05
+        y: 0.45
+        width: 0.44
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.11
+        y: 0.44
+        width: 0.56
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.16
+        y: 0.43
+        width: 0.66
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.18
+        y: 0.42
+        width: 0.72
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.17
+        y: 0.41
+        width: 0.74
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.16
+        y: 0.4
+        width: 0.76
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.15
+        y: 0.39
+        width: 0.78
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.14
+        y: 0.38
+        width: 0.8
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.13
+        y: 0.37
+        width: 0.81
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.12
+        y: 0.36
+        width: 0.82
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.11
+        y: 0.35
+        width: 0.52
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: 0.35
+        width: 0.18
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.1
+        y: 0.34
+        width: 0.43
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.66
+        y: 0.34
+        width: 0.08
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.09
+        y: 0.33
+        width: 0.36
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.7
+        y: 0.33
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.08
+        y: 0.32
+        width: 0.25
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.74
+        y: 0.32
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.07
+        y: 0.31
+        width: 0.2
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.76
+        y: 0.31
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.06
+        y: 0.3
+        width: 0.15
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.77
+        y: 0.3
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.05
+        y: 0.29
+        width: 0.11
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.79
+        y: 0.29
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.04
+        y: 0.28
+        width: 0.08
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.81
+        y: 0.28
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.03
+        y: 0.27
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.82
+        y: 0.27
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.02
+        y: 0.26
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.83
+        y: 0.26
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.84
+        y: 0.25
+        width: 0.01
+        height: 0.01
+    hurt:
+    - {fileID: -7500690451134026123, guid: dafba786f4f5b8242bc098edbf954165, type: 3}
+    - {fileID: -889859373511162655, guid: dafba786f4f5b8242bc098edbf954165, type: 3}
+    - {fileID: -3088938797480143695, guid: dafba786f4f5b8242bc098edbf954165, type: 3}
+    - {fileID: -9206091644520726168, guid: dafba786f4f5b8242bc098edbf954165, type: 3}
+    death:
+    - {fileID: 6991849013916550155, guid: 1db9a306592ac9545975fcdd51459943, type: 3}
+    - {fileID: -276728812324164698, guid: 1db9a306592ac9545975fcdd51459943, type: 3}
+    - {fileID: 3156895337291164288, guid: 1db9a306592ac9545975fcdd51459943, type: 3}
+    - {fileID: 1400002288684528572, guid: 1db9a306592ac9545975fcdd51459943, type: 3}
+    - {fileID: -1891625820773287384, guid: 1db9a306592ac9545975fcdd51459943, type: 3}
+    - {fileID: -5789737788129074030, guid: 1db9a306592ac9545975fcdd51459943, type: 3}
+    framesPerSecond: 12
+    visualScale: 4.615385
+    visualOffset: {x: 0.253846, y: -0.184615}
+    bodySize: {x: 0.9, y: 2.4}
+  - displayName: Hero Knight 2
+    icon: {fileID: -800419511792465016, guid: 78ac1f8fbd1327c47b76548f391dda9f, type: 3}
+    fullBodyPreview: {fileID: 2139900001, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    previewIdle:
+    - {fileID: 2139910100, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 2139910101, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 2139910102, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 2139910103, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 2139910104, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 2139910105, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 2139910106, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 2139910107, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 2139910108, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 2139910109, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 2139910110, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    idleSprite: {fileID: 4723107735738678597, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    idle:
+    - {fileID: 4723107735738678597, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: -7385789195546760866, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 3234629978573100161, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 6373048116405451881, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 7264182050183361747, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: -2834552850196481573, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 3278449094680734212, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 3384493420599841878, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: -2331352242086191015, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: -3914248031228685145, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    - {fileID: 7132915409514813599, guid: 174209194dbf2fb44aef1ea1ba76a2f1, type: 3}
+    run:
+    - {fileID: 4944230376442633554, guid: 2db36add62988a74caa468d50ff93a5a, type: 3}
+    - {fileID: -2274363484027164459, guid: 2db36add62988a74caa468d50ff93a5a, type: 3}
+    - {fileID: 8284087734974297348, guid: 2db36add62988a74caa468d50ff93a5a, type: 3}
+    - {fileID: 5304202850863732263, guid: 2db36add62988a74caa468d50ff93a5a, type: 3}
+    - {fileID: 2833043080597125133, guid: 2db36add62988a74caa468d50ff93a5a, type: 3}
+    - {fileID: -2217414122262695004, guid: 2db36add62988a74caa468d50ff93a5a, type: 3}
+    - {fileID: -4440497016933152808, guid: 2db36add62988a74caa468d50ff93a5a, type: 3}
+    - {fileID: 8676454946275842879, guid: 2db36add62988a74caa468d50ff93a5a, type: 3}
+    jump:
+    - {fileID: 7460046300004610927, guid: 1a97e1436e5c2694faed82c3de06031b, type: 3}
+    - {fileID: 7034338576483803127, guid: 1a97e1436e5c2694faed82c3de06031b, type: 3}
+    - {fileID: 6054277451648750542, guid: 1a97e1436e5c2694faed82c3de06031b, type: 3}
+    - {fileID: 6937500446539429301, guid: 1a97e1436e5c2694faed82c3de06031b, type: 3}
+    fall:
+    - {fileID: -5966621866309598838, guid: 009d41ed566b98f46a83020862b7e60e, type: 3}
+    - {fileID: -2069157278089061004, guid: 009d41ed566b98f46a83020862b7e60e, type: 3}
+    - {fileID: 6596617931644657277, guid: 009d41ed566b98f46a83020862b7e60e, type: 3}
+    - {fileID: 7514022213351704123, guid: 009d41ed566b98f46a83020862b7e60e, type: 3}
+    attack:
+    - {fileID: -7008412969330441016, guid: 40834912ca492db44b62044b38a8dd65, type: 3}
+    - {fileID: -7763475090823894447, guid: 40834912ca492db44b62044b38a8dd65, type: 3}
+    - {fileID: 302641331129538988, guid: 40834912ca492db44b62044b38a8dd65, type: 3}
+    - {fileID: -6329420634031446844, guid: 40834912ca492db44b62044b38a8dd65, type: 3}
+    - {fileID: -910092549403018386, guid: 40834912ca492db44b62044b38a8dd65, type: 3}
+    - {fileID: 221524225039350300, guid: 40834912ca492db44b62044b38a8dd65, type: 3}
+    attackHitboxes:
+    - regions: []
+    - regions: []
+    - regions: []
+    - regions: []
+    - regions:
+      - serializedVersion: 2
+        x: -0.01
+        y: 0.37
+        width: 0.17
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.07
+        y: 0.36
+        width: 0.29
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.1
+        y: 0.35
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.35
+        width: 0.15
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.12
+        y: 0.34
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.16
+        y: 0.34
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.2
+        y: 0.33
+        width: 0.11
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.22
+        y: 0.32
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.24
+        y: 0.31
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.26
+        y: 0.3
+        width: 0.11
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.27
+        y: 0.29
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.29
+        y: 0.28
+        width: 0.11
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.3
+        y: 0.27
+        width: 0.11
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: 0.26
+        width: 0.11
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: 0.25
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.32
+        y: 0.24
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.32
+        y: 0.23
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.33
+        y: 0.22
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.33
+        y: 0.2
+        width: 0.14
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.33
+        y: 0.17
+        width: 0.15
+        height: 0.03
+      - serializedVersion: 2
+        x: 0.32
+        y: 0.14
+        width: 0.17
+        height: 0.03
+      - serializedVersion: 2
+        x: 0.31
+        y: 0.12
+        width: 0.18
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.3
+        y: 0.11
+        width: 0.19
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.29
+        y: 0.1
+        width: 0.2
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.28
+        y: 0.09
+        width: 0.21
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.27
+        y: 0.08
+        width: 0.21
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.26
+        y: 0.07
+        width: 0.22
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.24
+        y: 0.06
+        width: 0.24
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.23
+        y: 0.05
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.23
+        y: 0.05
+        width: 0.24
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.27
+        y: 0.04
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.21
+        y: 0.04
+        width: 0.26
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.32
+        y: 0.03
+        width: 0.17
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.18
+        y: 0.03
+        width: 0.28
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.34
+        y: 0.02
+        width: 0.25
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.13
+        y: 0.02
+        width: 0.32
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.36
+        y: 0.01
+        width: 0.8
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.37
+        y: 0
+        width: 0.8
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.37
+        y: -0.01
+        width: 0.79
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.36
+        y: -0.02
+        width: 0.77
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.34
+        y: -0.03
+        width: 0.74
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.32
+        y: -0.04
+        width: 0.71
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.3
+        y: -0.05
+        width: 0.67
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.28
+        y: -0.06
+        width: 0.64
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.26
+        y: -0.07
+        width: 0.6
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.24
+        y: -0.08
+        width: 0.55
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.21
+        y: -0.09
+        width: 0.5
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.18
+        y: -0.1
+        width: 0.44
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.13
+        y: -0.11
+        width: 0.35
+        height: 0.01
+      - serializedVersion: 2
+        x: -0.09
+        y: -0.12
+        width: 0.25
+        height: 0.01
+    - regions: []
+    hurt:
+    - {fileID: -7500690451134026123, guid: d58a7c901ea677743866d81f3a06713e, type: 3}
+    - {fileID: -889859373511162655, guid: d58a7c901ea677743866d81f3a06713e, type: 3}
+    - {fileID: -3088938797480143695, guid: d58a7c901ea677743866d81f3a06713e, type: 3}
+    - {fileID: -9206091644520726168, guid: d58a7c901ea677743866d81f3a06713e, type: 3}
+    death:
+    - {fileID: 6991849013916550155, guid: 80e609a9c98db1849b0890abfe54eece, type: 3}
+    - {fileID: -276728812324164698, guid: 80e609a9c98db1849b0890abfe54eece, type: 3}
+    - {fileID: 3156895337291164288, guid: 80e609a9c98db1849b0890abfe54eece, type: 3}
+    - {fileID: 1400002288684528572, guid: 80e609a9c98db1849b0890abfe54eece, type: 3}
+    - {fileID: -1891625820773287384, guid: 80e609a9c98db1849b0890abfe54eece, type: 3}
+    - {fileID: -5789737788129074030, guid: 80e609a9c98db1849b0890abfe54eece, type: 3}
+    - {fileID: 3968659893341466949, guid: 80e609a9c98db1849b0890abfe54eece, type: 3}
+    - {fileID: 6495761399759928590, guid: 80e609a9c98db1849b0890abfe54eece, type: 3}
+    - {fileID: 4800267807231483719, guid: 80e609a9c98db1849b0890abfe54eece, type: 3}
+    framesPerSecond: 12
+    visualScale: 6.153846
+    visualOffset: {x: 0, y: -0.4}
+    bodySize: {x: 0.9, y: 2.4}
+  - displayName: Evil Wizard 3
+    icon: {fileID: 1692068852113482429, guid: 93d8260f4a2cefb43bb46127366f9a81, type: 3}
+    fullBodyPreview: {fileID: 2139900002, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    previewIdle:
+    - {fileID: 2139910200, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: 2139910201, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: 2139910202, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: 2139910203, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: 2139910204, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: 2139910205, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: 2139910206, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: 2139910207, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: 2139910208, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: 2139910209, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    idleSprite: {fileID: 462434960, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    idle:
+    - {fileID: 462434960, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: -1549590570, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: -1753734532, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: 1381004252, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: -1072028288, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: -771920247, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: 918264046, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: 1997893319, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: -146675162, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    - {fileID: 2104043760, guid: 90c7332c857b6b043bad30766e14a946, type: 3}
+    run:
+    - {fileID: -722977125, guid: d3cfdd35f27aa614880e6632f67f8a5f, type: 3}
+    - {fileID: -1121129403, guid: d3cfdd35f27aa614880e6632f67f8a5f, type: 3}
+    - {fileID: -920671000, guid: d3cfdd35f27aa614880e6632f67f8a5f, type: 3}
+    - {fileID: -1267645450, guid: d3cfdd35f27aa614880e6632f67f8a5f, type: 3}
+    - {fileID: 100577627, guid: d3cfdd35f27aa614880e6632f67f8a5f, type: 3}
+    - {fileID: 993217038, guid: d3cfdd35f27aa614880e6632f67f8a5f, type: 3}
+    - {fileID: 164760540, guid: d3cfdd35f27aa614880e6632f67f8a5f, type: 3}
+    - {fileID: -1210946897, guid: d3cfdd35f27aa614880e6632f67f8a5f, type: 3}
+    jump:
+    - {fileID: 1124959474, guid: c2fa69c311e8ddd40805d213dfb292f8, type: 3}
+    - {fileID: 389888454, guid: c2fa69c311e8ddd40805d213dfb292f8, type: 3}
+    - {fileID: 1146671751, guid: c2fa69c311e8ddd40805d213dfb292f8, type: 3}
+    fall:
+    - {fileID: 1935594166, guid: 862a51da390209a4faea1934a3c2c8d2, type: 3}
+    - {fileID: 1337788289, guid: 862a51da390209a4faea1934a3c2c8d2, type: 3}
+    - {fileID: 496750445, guid: 862a51da390209a4faea1934a3c2c8d2, type: 3}
+    attack:
+    - {fileID: 1459035125, guid: 77eb5f6454af20a439335a0a923065dd, type: 3}
+    - {fileID: -2015333617, guid: 77eb5f6454af20a439335a0a923065dd, type: 3}
+    - {fileID: -1167249333, guid: 77eb5f6454af20a439335a0a923065dd, type: 3}
+    - {fileID: 1070289340, guid: 77eb5f6454af20a439335a0a923065dd, type: 3}
+    - {fileID: -294409207, guid: 77eb5f6454af20a439335a0a923065dd, type: 3}
+    - {fileID: -1679912344, guid: 77eb5f6454af20a439335a0a923065dd, type: 3}
+    - {fileID: 727973203, guid: 77eb5f6454af20a439335a0a923065dd, type: 3}
+    - {fileID: 705446027, guid: 77eb5f6454af20a439335a0a923065dd, type: 3}
+    - {fileID: 1241358990, guid: 77eb5f6454af20a439335a0a923065dd, type: 3}
+    - {fileID: 1202985352, guid: 77eb5f6454af20a439335a0a923065dd, type: 3}
+    - {fileID: -1994750498, guid: 77eb5f6454af20a439335a0a923065dd, type: 3}
+    - {fileID: -1203471230, guid: 77eb5f6454af20a439335a0a923065dd, type: 3}
+    - {fileID: -426430343, guid: 77eb5f6454af20a439335a0a923065dd, type: 3}
+    attackHitboxes:
+    - regions: []
+    - regions: []
+    - regions: []
+    - regions: []
+    - regions: []
+    - regions: []
+    - regions: []
+    - regions: []
+    - regions:
+      - serializedVersion: 2
+        x: 0.09
+        y: 0.32
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.08
+        y: 0.31
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.08
+        y: 0.3
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.16
+        y: 0.28
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.17
+        y: 0.27
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.18
+        y: 0.26
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.22
+        y: 0.26
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.19
+        y: 0.25
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.23
+        y: 0.25
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.19
+        y: 0.24
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.24
+        y: 0.24
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.2
+        y: 0.23
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.24
+        y: 0.23
+        width: 0.1
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.2
+        y: 0.22
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.25
+        y: 0.22
+        width: 0.11
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.2
+        y: 0.21
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.26
+        y: 0.21
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.21
+        y: 0.18
+        width: 0.04
+        height: 0.03
+      - serializedVersion: 2
+        x: 0.27
+        y: 0.2
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.27
+        y: 0.19
+        width: 0.14
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.28
+        y: 0.18
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.22
+        y: 0.16
+        width: 0.03
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.29
+        y: 0.16
+        width: 0.13
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.23
+        y: 0.15
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.3
+        y: 0.15
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.13
+        y: 0.14
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: 0.13
+        width: 0.12
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.13
+        y: 0.13
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.23
+        y: 0.13
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.24
+        y: 0.11
+        width: 0.19
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.25
+        y: 0.09
+        width: 0.17
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.26
+        y: 0.07
+        width: 0.15
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.27
+        y: 0.06
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.29
+        y: 0.05
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: 0.04
+        width: 0.05
+        height: 0.01
+    - regions:
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.3
+        width: 0.02
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.19
+        y: 0.26
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.2
+        y: 0.25
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.21
+        y: 0.24
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.25
+        y: 0.24
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.25
+        y: 0.23
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.24
+        y: 0.22
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.23
+        y: 0.21
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.25
+        y: 0.21
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.22
+        y: 0.2
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.22
+        y: 0.19
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.32
+        y: 0.19
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: 0.18
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.3
+        y: 0.17
+        width: 0.11
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.29
+        y: 0.16
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: 0.16
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: 0.15
+        width: 0.16
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.12
+        y: 0.14
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.21
+        y: 0.14
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.3
+        y: 0.14
+        width: 0.19
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.12
+        y: 0.13
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.22
+        y: 0.12
+        width: 0.03
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.29
+        y: 0.13
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.35
+        y: 0.13
+        width: 0.15
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.16
+        y: 0.12
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.28
+        y: 0.12
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.34
+        y: 0.12
+        width: 0.18
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.29
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: 0.11
+        width: 0.18
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.3
+        y: 0.1
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.33
+        y: 0.1
+        width: 0.14
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.3
+        y: 0.09
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.35
+        y: 0.09
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: 0.08
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.38
+        y: 0.08
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.32
+        y: 0.07
+        width: 0.06
+        height: 0.01
+    - regions:
+      - serializedVersion: 2
+        x: 0.07
+        y: 0.31
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.13
+        y: 0.29
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.22
+        y: 0.24
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.22
+        y: 0.23
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.28
+        y: 0.22
+        width: 0.01
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.24
+        y: 0.22
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.27
+        y: 0.2
+        width: 0.02
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.24
+        y: 0.19
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.28
+        y: 0.19
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.25
+        y: 0.18
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.27
+        y: 0.18
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.27
+        y: 0.17
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.4
+        y: 0.17
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.26
+        y: 0.16
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.41
+        y: 0.16
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.26
+        y: 0.15
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: 0.15
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.37
+        y: 0.14
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: 0.14
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.13
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.45
+        y: 0.13
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.17
+        y: 0.12
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.38
+        y: 0.12
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.12
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: 0.12
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.58
+        y: 0.12
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.16
+        y: 0.11
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.15
+        y: 0.1
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.37
+        y: 0.1
+        width: 0.11
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.13
+        y: 0.09
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.36
+        y: 0.09
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.12
+        y: 0.08
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.1
+        y: 0.07
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.1
+        y: 0.05
+        width: 0.02
+        height: 0.02
+    - regions: []
+    - regions: []
+    hurt:
+    - {fileID: -231589921, guid: d1f60abddafaaf24db43fb4be51adf57, type: 3}
+    - {fileID: -1421372998, guid: d1f60abddafaaf24db43fb4be51adf57, type: 3}
+    - {fileID: 288562299, guid: d1f60abddafaaf24db43fb4be51adf57, type: 3}
+    death:
+    - {fileID: 741965810, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: 509398095, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: 1378299051, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: -1679117468, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: -1382775219, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: 377344572, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: 417277227, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: 1825551499, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: 829170358, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: 1542764970, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: -1560062746, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: 903283384, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: 271136307, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: -1035059670, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: -1071130579, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: 2056589613, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: 754896255, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    - {fileID: 127021789, guid: e1b788b69a612a34ab2b3f7302e36fec, type: 3}
+    framesPerSecond: 12
+    visualScale: 4.528302
+    visualOffset: {x: -0.158491, y: 0.022642}
+    bodySize: {x: 0.9, y: 2.4}
+  - displayName: Evil Wizard
+    icon: {fileID: 2239746214822984109, guid: 81f7f4a85be4d754b83f7b698a5e32c7, type: 3}
+    fullBodyPreview: {fileID: 2139900003, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    previewIdle:
+    - {fileID: 2139910300, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    - {fileID: 2139910301, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    - {fileID: 2139910302, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    - {fileID: 2139910303, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    - {fileID: 2139910304, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    - {fileID: 2139910305, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    - {fileID: 2139910306, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    - {fileID: 2139910307, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    idleSprite: {fileID: 4723107735738678597, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    idle:
+    - {fileID: 4723107735738678597, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    - {fileID: -7385789195546760866, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    - {fileID: 3234629978573100161, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    - {fileID: 6373048116405451881, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    - {fileID: 7264182050183361747, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    - {fileID: -2834552850196481573, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    - {fileID: 3278449094680734212, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    - {fileID: 3384493420599841878, guid: 6fc66c021eec74942b4e71a3fde4dc04, type: 3}
+    run:
+    - {fileID: 3743957659742367504, guid: a48b0037be4645c4c913e26853a053cf, type: 3}
+    - {fileID: 8405476814967859603, guid: a48b0037be4645c4c913e26853a053cf, type: 3}
+    - {fileID: -5086530901905536447, guid: a48b0037be4645c4c913e26853a053cf, type: 3}
+    - {fileID: 1521079245874940812, guid: a48b0037be4645c4c913e26853a053cf, type: 3}
+    - {fileID: 4010896587680814743, guid: a48b0037be4645c4c913e26853a053cf, type: 3}
+    - {fileID: 8831429847189535439, guid: a48b0037be4645c4c913e26853a053cf, type: 3}
+    - {fileID: 2035570627030528938, guid: a48b0037be4645c4c913e26853a053cf, type: 3}
+    - {fileID: 2303739067743378419, guid: a48b0037be4645c4c913e26853a053cf, type: 3}
+    jump: []
+    fall: []
+    attack:
+    - {fileID: -7008412969330441016, guid: d6b8c791d8089b44a9a8c5a7423bd180, type: 3}
+    - {fileID: -7763475090823894447, guid: d6b8c791d8089b44a9a8c5a7423bd180, type: 3}
+    - {fileID: 302641331129538988, guid: d6b8c791d8089b44a9a8c5a7423bd180, type: 3}
+    - {fileID: -6329420634031446844, guid: d6b8c791d8089b44a9a8c5a7423bd180, type: 3}
+    - {fileID: -910092549403018386, guid: d6b8c791d8089b44a9a8c5a7423bd180, type: 3}
+    - {fileID: 221524225039350300, guid: d6b8c791d8089b44a9a8c5a7423bd180, type: 3}
+    - {fileID: 1290532464073988732, guid: d6b8c791d8089b44a9a8c5a7423bd180, type: 3}
+    - {fileID: 4780903288873104255, guid: d6b8c791d8089b44a9a8c5a7423bd180, type: 3}
+    attackHitboxes:
+    - regions:
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.2
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: 0.19
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: 0.19
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.18
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.58
+        y: 0.17
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.59
+        y: 0.16
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.35
+        y: 0.15
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: 0.14
+        width: 0.02
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.46
+        y: 0.14
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: 0.13
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.59
+        y: 0.13
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.61
+        y: 0.12
+        width: 0.02
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.12
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: 0.12
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.4
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: 0.11
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.62
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.1
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: 0.1
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.58
+        y: 0.1
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.34
+        y: 0.09
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: 0.09
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: 0.09
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: 0.08
+        width: 0.01
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.34
+        y: 0.08
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: 0.08
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.05
+        width: 0.04
+        height: 0.04
+      - serializedVersion: 2
+        x: 0.33
+        y: 0.07
+        width: 0.15
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.07
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.63
+        y: 0.07
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.29
+        y: 0.06
+        width: 0.19
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.62
+        y: 0.06
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.12
+        y: 0.05
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.26
+        y: 0.05
+        width: 0.23
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.04
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.2
+        y: 0.04
+        width: 0.27
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.04
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.62
+        y: 0.04
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.03
+        width: 0.35
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: 0.03
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.03
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.62
+        y: 0.03
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.02
+        width: 0.34
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.02
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.61
+        y: 0.02
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.12
+        y: 0.01
+        width: 0.31
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.45
+        y: 0.01
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: 0.01
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: 0.01
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.63
+        y: 0
+        width: 0.02
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.13
+        y: -0.01
+        width: 0.3
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.44
+        y: 0
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: 0
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.01
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.14
+        y: -0.02
+        width: 0.29
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: -0.02
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: -0.02
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.15
+        y: -0.03
+        width: 0.31
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: -0.03
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.16
+        y: -0.04
+        width: 0.31
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: -0.04
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.16
+        y: -0.05
+        width: 0.32
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: -0.05
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.17
+        y: -0.06
+        width: 0.31
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: -0.06
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.19
+        y: -0.07
+        width: 0.28
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: -0.07
+        width: 0.08
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.24
+        y: -0.08
+        width: 0.23
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: -0.09
+        width: 0.07
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.26
+        y: -0.09
+        width: 0.21
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.27
+        y: -0.1
+        width: 0.2
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.1
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.29
+        y: -0.11
+        width: 0.18
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.11
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: -0.12
+        width: 0.14
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.12
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.12
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.32
+        y: -0.13
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.14
+        width: 0.06
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.39
+        y: -0.14
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.45
+        y: -0.14
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.4
+        y: -0.15
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: -0.15
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: -0.15
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.4
+        y: -0.16
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: -0.16
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.16
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.17
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: -0.17
+        width: 0.01
+        height: 0.01
+    - regions:
+      - serializedVersion: 2
+        x: 0.6
+        y: 0.17
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: 0.16
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.12
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.4
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.11
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.1
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: 0.1
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.34
+        y: 0.09
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: 0.09
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.09
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.09
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.34
+        y: 0.08
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.07
+        width: 0.04
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.54
+        y: 0.08
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.08
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: 0.07
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.33
+        y: 0.07
+        width: 0.14
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.07
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.63
+        y: 0.05
+        width: 0.01
+        height: 0.03
+      - serializedVersion: 2
+        x: 0.29
+        y: 0.06
+        width: 0.25
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: 0.06
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.05
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.24
+        y: 0.05
+        width: 0.3
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.58
+        y: 0.05
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: 0.04
+        width: 0.02
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.04
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.21
+        y: 0.04
+        width: 0.26
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: 0.04
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: 0.04
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.04
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.03
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.18
+        y: 0.03
+        width: 0.35
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: 0.01
+        width: 0.03
+        height: 0.03
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.02
+        width: 0.34
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: 0.02
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: 0.02
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: 0.02
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.12
+        y: 0.01
+        width: 0.31
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.45
+        y: 0.01
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.13
+        y: -0.01
+        width: 0.3
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.44
+        y: 0
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: 0
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: 0
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: 0
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: -0.01
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: -0.01
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.15
+        y: -0.02
+        width: 0.28
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: -0.02
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: -0.02
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.59
+        y: -0.02
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.15
+        y: -0.03
+        width: 0.39
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.61
+        y: -0.03
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.16
+        y: -0.04
+        width: 0.38
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.17
+        y: -0.05
+        width: 0.38
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.19
+        y: -0.06
+        width: 0.36
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.2
+        y: -0.07
+        width: 0.25
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: -0.07
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.63
+        y: -0.07
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.21
+        y: -0.08
+        width: 0.34
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.23
+        y: -0.09
+        width: 0.32
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.59
+        y: -0.09
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.62
+        y: -0.09
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.24
+        y: -0.1
+        width: 0.23
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.1
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: -0.1
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.61
+        y: -0.1
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.26
+        y: -0.11
+        width: 0.19
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.12
+        width: 0.05
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.6
+        y: -0.11
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.28
+        y: -0.12
+        width: 0.17
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.59
+        y: -0.12
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.32
+        y: -0.13
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: -0.13
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.59
+        y: -0.13
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: -0.14
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.58
+        y: -0.14
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: -0.15
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: -0.16
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: -0.16
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: -0.17
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: -0.17
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: -0.18
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: -0.19
+        width: 0.01
+        height: 0.01
+    - regions:
+      - serializedVersion: 2
+        x: 0.45
+        y: 0.12
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.4
+        y: 0.11
+        width: 0.08
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.59
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.61
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.1
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.38
+        y: 0.09
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: 0.09
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.35
+        y: 0.08
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.37
+        y: 0.08
+        width: 0.17
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.34
+        y: 0.07
+        width: 0.2
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.61
+        y: 0.07
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.32
+        y: 0.06
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.35
+        y: 0.06
+        width: 0.11
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: 0.06
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: 0.06
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: 0.05
+        width: 0.02
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.05
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.28
+        y: 0.05
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.35
+        y: 0.05
+        width: 0.1
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: 0.05
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: 0.05
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.04
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.21
+        y: 0.04
+        width: 0.14
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.36
+        y: 0.04
+        width: 0.08
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: 0.04
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: 0.04
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.61
+        y: 0.04
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.03
+        width: 0.24
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.37
+        y: 0.03
+        width: 0.08
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: 0.03
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.03
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.12
+        y: 0
+        width: 0.24
+        height: 0.03
+      - serializedVersion: 2
+        x: 0.38
+        y: 0.02
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.02
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.61
+        y: 0.02
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.01
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.01
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: 0.01
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: 0
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: 0
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.13
+        y: -0.02
+        width: 0.25
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.41
+        y: -0.01
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.01
+        width: 0.08
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: -0.02
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.02
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.14
+        y: -0.03
+        width: 0.24
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: -0.03
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: -0.03
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.15
+        y: -0.04
+        width: 0.2
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.36
+        y: -0.05
+        width: 0.01
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.41
+        y: -0.04
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.04
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.04
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.17
+        y: -0.05
+        width: 0.18
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: -0.05
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: -0.05
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.05
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.18
+        y: -0.06
+        width: 0.26
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: -0.06
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.06
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.2
+        y: -0.07
+        width: 0.21
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.42
+        y: -0.07
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.45
+        y: -0.07
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: -0.07
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.07
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.23
+        y: -0.08
+        width: 0.19
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: -0.08
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: -0.09
+        width: 0.03
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.25
+        y: -0.09
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.35
+        y: -0.1
+        width: 0.07
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.45
+        y: -0.09
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: -0.09
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.26
+        y: -0.1
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.45
+        y: -0.1
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: -0.1
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: -0.1
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.3
+        y: -0.11
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.33
+        y: -0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.36
+        y: -0.11
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: -0.11
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: -0.12
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.37
+        y: -0.12
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: -0.12
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.12
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: -0.12
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.32
+        y: -0.13
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.34
+        y: -0.13
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: -0.13
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.45
+        y: -0.13
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.13
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.14
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: -0.15
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.16
+        width: 0.02
+        height: 0.01
+    - regions:
+      - serializedVersion: 2
+        x: 0.48
+        y: 0.15
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: 0.15
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.14
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.37
+        y: 0.13
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: 0.13
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.12
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.4
+        y: 0.11
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.59
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.1
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: 0.1
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.34
+        y: 0.08
+        width: 0.11
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.57
+        y: 0.09
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.3
+        y: 0.07
+        width: 0.16
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.3
+        y: 0.06
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: 0.06
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: 0.06
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.06
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.05
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.24
+        y: 0.05
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.28
+        y: 0.05
+        width: 0.15
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: 0.05
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.04
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.21
+        y: 0.04
+        width: 0.24
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: 0.04
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.02
+        width: 0.32
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.02
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.12
+        y: 0.01
+        width: 0.36
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.01
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.12
+        y: 0
+        width: 0.38
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: 0
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.13
+        y: -0.01
+        width: 0.36
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: -0.02
+        width: 0.02
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.13
+        y: -0.02
+        width: 0.3
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: -0.02
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.14
+        y: -0.03
+        width: 0.31
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: -0.03
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: -0.04
+        width: 0.01
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.56
+        y: -0.03
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.15
+        y: -0.04
+        width: 0.3
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.04
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: -0.04
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.17
+        y: -0.05
+        width: 0.27
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.05
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.18
+        y: -0.06
+        width: 0.27
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.19
+        y: -0.07
+        width: 0.3
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.22
+        y: -0.08
+        width: 0.28
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.23
+        y: -0.09
+        width: 0.23
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.09
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.27
+        y: -0.1
+        width: 0.18
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.1
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.29
+        y: -0.11
+        width: 0.16
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.11
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: -0.12
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.45
+        y: -0.12
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: -0.12
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.58
+        y: -0.13
+        width: 0.01
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.32
+        y: -0.13
+        width: 0.1
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.13
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.35
+        y: -0.14
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: -0.14
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: -0.14
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: -0.15
+        width: 0.01
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.15
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: -0.19
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.2
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: -0.2
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: -0.22
+        width: 0.01
+        height: 0.01
+    - regions:
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.2
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: 0.19
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: 0.19
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.18
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.58
+        y: 0.17
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.59
+        y: 0.16
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: 0.14
+        width: 0.02
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.46
+        y: 0.14
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: 0.13
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.59
+        y: 0.13
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.61
+        y: 0.12
+        width: 0.02
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.12
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: 0.12
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.4
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: 0.11
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.62
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.1
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: 0.1
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.58
+        y: 0.1
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.34
+        y: 0.09
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: 0.09
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: 0.09
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: 0.08
+        width: 0.01
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.34
+        y: 0.08
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: 0.08
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.05
+        width: 0.04
+        height: 0.04
+      - serializedVersion: 2
+        x: 0.33
+        y: 0.07
+        width: 0.15
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.07
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.63
+        y: 0.07
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.29
+        y: 0.06
+        width: 0.19
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.62
+        y: 0.06
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.12
+        y: 0.05
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.26
+        y: 0.05
+        width: 0.23
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.04
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.2
+        y: 0.04
+        width: 0.27
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.04
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.62
+        y: 0.04
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.03
+        width: 0.35
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: 0.03
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.03
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.62
+        y: 0.03
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.02
+        width: 0.34
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.02
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.61
+        y: 0.02
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.12
+        y: 0.01
+        width: 0.31
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.45
+        y: 0.01
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: 0.01
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: 0.01
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.63
+        y: 0
+        width: 0.02
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.13
+        y: -0.01
+        width: 0.3
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.44
+        y: 0
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: 0
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.01
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.14
+        y: -0.02
+        width: 0.29
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: -0.02
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: -0.02
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.15
+        y: -0.03
+        width: 0.31
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: -0.03
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.16
+        y: -0.04
+        width: 0.31
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: -0.04
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.16
+        y: -0.05
+        width: 0.32
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: -0.05
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.17
+        y: -0.06
+        width: 0.31
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: -0.06
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.2
+        y: -0.07
+        width: 0.27
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: -0.07
+        width: 0.08
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.24
+        y: -0.08
+        width: 0.23
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: -0.09
+        width: 0.07
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.26
+        y: -0.09
+        width: 0.21
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.28
+        y: -0.1
+        width: 0.19
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.1
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.29
+        y: -0.11
+        width: 0.18
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.11
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: -0.12
+        width: 0.14
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.12
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.12
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.32
+        y: -0.13
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.14
+        width: 0.06
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.39
+        y: -0.14
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.42
+        y: -0.14
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.45
+        y: -0.14
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: -0.15
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: -0.15
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: -0.16
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.16
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.17
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: -0.17
+        width: 0.01
+        height: 0.01
+    - regions:
+      - serializedVersion: 2
+        x: 0.6
+        y: 0.17
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: 0.16
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.12
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.4
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.11
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.1
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: 0.1
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.34
+        y: 0.09
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: 0.09
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.09
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.09
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.34
+        y: 0.08
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.07
+        width: 0.04
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.54
+        y: 0.08
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.08
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.33
+        y: 0.07
+        width: 0.14
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.07
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.63
+        y: 0.05
+        width: 0.01
+        height: 0.03
+      - serializedVersion: 2
+        x: 0.29
+        y: 0.06
+        width: 0.25
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: 0.06
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.05
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.24
+        y: 0.05
+        width: 0.3
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.58
+        y: 0.05
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: 0.04
+        width: 0.02
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.04
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.21
+        y: 0.04
+        width: 0.26
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: 0.04
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: 0.04
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.04
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.03
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.19
+        y: 0.03
+        width: 0.34
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: 0.01
+        width: 0.03
+        height: 0.03
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.02
+        width: 0.34
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: 0.02
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: 0.02
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: 0.02
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.12
+        y: 0.01
+        width: 0.31
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.45
+        y: 0.01
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.13
+        y: -0.01
+        width: 0.3
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.44
+        y: 0
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: 0
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: 0
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: 0
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: -0.01
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: -0.01
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.14
+        y: -0.02
+        width: 0.29
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: -0.02
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: -0.02
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.59
+        y: -0.02
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.15
+        y: -0.03
+        width: 0.39
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.61
+        y: -0.03
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.16
+        y: -0.04
+        width: 0.38
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.17
+        y: -0.05
+        width: 0.38
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.18
+        y: -0.06
+        width: 0.37
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.19
+        y: -0.07
+        width: 0.26
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: -0.07
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.63
+        y: -0.07
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.21
+        y: -0.08
+        width: 0.34
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.23
+        y: -0.09
+        width: 0.32
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.59
+        y: -0.09
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.62
+        y: -0.09
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.24
+        y: -0.1
+        width: 0.23
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.1
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: -0.1
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.61
+        y: -0.1
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.26
+        y: -0.11
+        width: 0.19
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.12
+        width: 0.05
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.6
+        y: -0.11
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.28
+        y: -0.12
+        width: 0.17
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.59
+        y: -0.12
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.32
+        y: -0.13
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: -0.13
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.59
+        y: -0.13
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: -0.14
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.41
+        y: -0.14
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.58
+        y: -0.14
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: -0.15
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: -0.16
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: -0.16
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: -0.17
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: -0.17
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: -0.18
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: -0.19
+        width: 0.01
+        height: 0.01
+    - regions:
+      - serializedVersion: 2
+        x: 0.45
+        y: 0.12
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.4
+        y: 0.11
+        width: 0.08
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.1
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.38
+        y: 0.09
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: 0.09
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.35
+        y: 0.08
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.37
+        y: 0.08
+        width: 0.17
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.34
+        y: 0.07
+        width: 0.2
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.61
+        y: 0.07
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.32
+        y: 0.06
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.35
+        y: 0.06
+        width: 0.11
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: 0.06
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: 0.06
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.6
+        y: 0.05
+        width: 0.02
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.05
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.28
+        y: 0.05
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.35
+        y: 0.05
+        width: 0.1
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: 0.05
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: 0.05
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.04
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.21
+        y: 0.04
+        width: 0.14
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.36
+        y: 0.04
+        width: 0.08
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: 0.04
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: 0.04
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.61
+        y: 0.04
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.03
+        width: 0.24
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.37
+        y: 0.03
+        width: 0.08
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: 0.03
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.03
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.12
+        y: 0
+        width: 0.24
+        height: 0.03
+      - serializedVersion: 2
+        x: 0.38
+        y: 0.02
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.02
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.61
+        y: 0.02
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.01
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.01
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: 0.01
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: 0
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: 0
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.13
+        y: -0.02
+        width: 0.25
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.41
+        y: -0.01
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.01
+        width: 0.08
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: -0.02
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.02
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: -0.02
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.14
+        y: -0.03
+        width: 0.24
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: -0.03
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: -0.03
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.15
+        y: -0.04
+        width: 0.2
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.36
+        y: -0.05
+        width: 0.01
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.41
+        y: -0.04
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.04
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.04
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.17
+        y: -0.05
+        width: 0.18
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: -0.05
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: -0.05
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.05
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.18
+        y: -0.06
+        width: 0.26
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: -0.06
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.06
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.2
+        y: -0.07
+        width: 0.21
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.42
+        y: -0.07
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.45
+        y: -0.07
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: -0.07
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.07
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.23
+        y: -0.08
+        width: 0.19
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: -0.08
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: -0.09
+        width: 0.03
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.25
+        y: -0.09
+        width: 0.09
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.35
+        y: -0.1
+        width: 0.07
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.45
+        y: -0.09
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: -0.09
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.26
+        y: -0.1
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.45
+        y: -0.1
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: -0.1
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: -0.1
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.3
+        y: -0.11
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.33
+        y: -0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.36
+        y: -0.11
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: -0.11
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: -0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: -0.12
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.37
+        y: -0.12
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: -0.12
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.12
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: -0.12
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.32
+        y: -0.13
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.34
+        y: -0.13
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: -0.13
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.45
+        y: -0.13
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.13
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.14
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: -0.15
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.16
+        width: 0.02
+        height: 0.01
+    - regions:
+      - serializedVersion: 2
+        x: 0.48
+        y: 0.15
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: 0.15
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.49
+        y: 0.14
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.37
+        y: 0.13
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: 0.13
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.12
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.4
+        y: 0.11
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.59
+        y: 0.11
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.39
+        y: 0.1
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: 0.1
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.34
+        y: 0.08
+        width: 0.11
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.57
+        y: 0.09
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.3
+        y: 0.07
+        width: 0.16
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.3
+        y: 0.06
+        width: 0.13
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: 0.06
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: 0.06
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: 0.06
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.05
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.24
+        y: 0.05
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.28
+        y: 0.05
+        width: 0.15
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.51
+        y: 0.05
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.04
+        width: 0.06
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.21
+        y: 0.04
+        width: 0.24
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: 0.04
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.11
+        y: 0.02
+        width: 0.32
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.02
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.12
+        y: 0.01
+        width: 0.36
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: 0.01
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.12
+        y: 0
+        width: 0.38
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.54
+        y: 0
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.13
+        y: -0.01
+        width: 0.36
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.55
+        y: -0.02
+        width: 0.02
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.13
+        y: -0.02
+        width: 0.3
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.44
+        y: -0.02
+        width: 0.07
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.14
+        y: -0.03
+        width: 0.31
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.46
+        y: -0.03
+        width: 0.03
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.52
+        y: -0.04
+        width: 0.01
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.56
+        y: -0.03
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.15
+        y: -0.04
+        width: 0.3
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.04
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.56
+        y: -0.04
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.17
+        y: -0.05
+        width: 0.27
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.05
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.18
+        y: -0.06
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.2
+        y: -0.06
+        width: 0.25
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.2
+        y: -0.07
+        width: 0.29
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.22
+        y: -0.08
+        width: 0.28
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.23
+        y: -0.09
+        width: 0.23
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.09
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.27
+        y: -0.1
+        width: 0.18
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.1
+        width: 0.04
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.29
+        y: -0.11
+        width: 0.16
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.11
+        width: 0.05
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.31
+        y: -0.12
+        width: 0.12
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.45
+        y: -0.12
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: -0.12
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.58
+        y: -0.13
+        width: 0.01
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.32
+        y: -0.13
+        width: 0.08
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.41
+        y: -0.14
+        width: 0.01
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.48
+        y: -0.13
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.35
+        y: -0.14
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.43
+        y: -0.14
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.57
+        y: -0.15
+        width: 0.01
+        height: 0.02
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.15
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: -0.19
+        width: 0.02
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.47
+        y: -0.2
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.53
+        y: -0.2
+        width: 0.01
+        height: 0.01
+      - serializedVersion: 2
+        x: 0.5
+        y: -0.22
+        width: 0.01
+        height: 0.01
+    hurt:
+    - {fileID: -7500690451134026123, guid: d8958855ae433194aae8dc9ee0b23e89, type: 3}
+    - {fileID: -889859373511162655, guid: d8958855ae433194aae8dc9ee0b23e89, type: 3}
+    - {fileID: -3088938797480143695, guid: d8958855ae433194aae8dc9ee0b23e89, type: 3}
+    - {fileID: -9206091644520726168, guid: d8958855ae433194aae8dc9ee0b23e89, type: 3}
+    death:
+    - {fileID: 6991849013916550155, guid: 9d1b202d2fb768a45a36389da710721f, type: 3}
+    - {fileID: -276728812324164698, guid: 9d1b202d2fb768a45a36389da710721f, type: 3}
+    - {fileID: 3156895337291164288, guid: 9d1b202d2fb768a45a36389da710721f, type: 3}
+    - {fileID: 1400002288684528572, guid: 9d1b202d2fb768a45a36389da710721f, type: 3}
+    - {fileID: -1891625820773287384, guid: 9d1b202d2fb768a45a36389da710721f, type: 3}
+    framesPerSecond: 12
+    visualScale: 4.363636
+    visualOffset: {x: 0.087273, y: -0.109091}
+    bodySize: {x: 0.9, y: 2.4}
