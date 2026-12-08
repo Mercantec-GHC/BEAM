@@ -39,7 +39,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm test
       - name: Start isolated application and database
         run: |
           docker compose up --build -d
@@ -50,6 +49,7 @@ jobs:
           done
           docker compose logs
           exit 1
+      - run: npm test
       - run: npm run test:e2e
       - name: Collect container logs
         if: always()
