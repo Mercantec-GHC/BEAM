@@ -9,18 +9,12 @@ public static class DemoGameCatalog
 
     public static IReadOnlyList<GameCategory> Categories { get; } = BuildCategories([]);
 
-    public static IReadOnlyList<GameCategory> BuildCategories(IEnumerable<GameCover> uploaded)
+    public static IReadOnlyList<GameCategory> BuildCategories(IEnumerable<GameCover> uploaded, IEnumerable<GameCover>? local = null, IEnumerable<CategoryDefinition>? definitions = null)
     {
-        var games = Games.Concat(uploaded).Where(game => !string.IsNullOrWhiteSpace(game.LaunchUrl))
+        var games = (local ?? Games).Concat(uploaded).Where(game => !string.IsNullOrWhiteSpace(game.LaunchUrl))
             .OrderBy(game => game.Title, StringComparer.OrdinalIgnoreCase).ToArray();
-        GameCategory[] categories =
-        [
-            new("all", "All games", games),
-            GameCategory.FromCatalog("homemade", "Homemade", games),
-            GameCategory.FromCatalog("roms", "ROMS", games),
-            GameCategory.FromCatalog("arcade", "Arcade", games),
-            GameCategory.FromCatalog("fighter", "Fighter", games)
-        ];
+        var categories = new[] { new GameCategory("all", "All games", games) }
+            .Concat((definitions ?? GameCategoryStore.Defaults).Select(category => GameCategory.FromCatalog(category.Id, category.Name, games)));
         return categories.Where(category => category.Id == "all" || category.Games.Count > 0).ToArray();
     }
 

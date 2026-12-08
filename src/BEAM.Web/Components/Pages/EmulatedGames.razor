@@ -2,15 +2,13 @@
 @using System.ComponentModel.DataAnnotations
 @using BEAM.DAL
 @inject GameRepository Repository
+@inject GameCategoryStore CategoryStore
 @inject GameAssetStore Storage
 @inject ILogger<EmulatedGames> Logger
 
 <PageTitle>Emulated games | BEAM</PageTitle>
-<h1>Emulated games</h1>
-<a class="btn btn-outline-primary mb-3" href="/GameSlider" data-enhance-nav="false">Open game selector</a>
-<p>Upload a ROM ZIP to detect its system and add recognized games to your library and game selector automatically. Choose a system manually for unrecognized files.</p>
-<p>Add any optional BIOS, cover and notes before choosing the ROM when automatic installation is enabled.</p>
-<p>ROMs up to 512 MB, optional BIOS up to 32 MB, and PNG/JPEG/WebP covers up to 5 MB. Saved files stay on this server; the player requires an internet connection.</p>
+<header class="page-heading"><div><p class="eyebrow">YOUR UNIVERSE / THE CLASSICS</p><h1>Emulated games<span class="accent">.</span></h1><p>A new home for the games you grew up with.</p></div><a class="btn btn-outline-primary" href="/GameSlider" data-enhance-nav="false">Open game selector ↗</a></header>
+<div class="upload-intro panel-surface"><div><p class="eyebrow">FROM YOUR ARCHIVE TO THE ARCADE</p><h2>Bring your classics aboard</h2><p>Upload a ROM or ZIP and let BEAM detect its system. Choose a system manually for unrecognized files.</p></div><div class="upload-limits"><span>ROM <strong>512 MB</strong></span><span>BIOS <strong>32 MB</strong></span><span>Cover <strong>5 MB</strong></span></div><p class="upload-note">Add optional BIOS, cover art and notes before selecting a ROM when automatic installation is enabled. Covers accept PNG, JPEG or WebP. Files stay on this server; playing requires an internet connection.</p></div>
 @if (error is not null) { <div role="alert" class="alert alert-danger">@error</div> }
 @if (message is not null) { <p role="status" class="alert alert-success">@message</p> }
 @if (savedGameId is not null)
@@ -21,7 +19,7 @@
 <EditForm Model="draft" OnValidSubmit="SaveAsync" FormName="upload-emulated-game">
     <DataAnnotationsValidator />
     <ValidationSummary />
-    <fieldset disabled="@(!ready || busy)" class="border rounded p-3 mb-4">
+    <fieldset disabled="@(!ready || busy)" class="panel-surface upload-form">
         <legend>Add a game</legend>
         <label for="emulated-title" class="form-label">Title</label>
         <InputText id="emulated-title" class="form-control mb-3" @bind-Value="draft.Title" @bind-Value:after="() => inferredTitle = false" maxlength="120" />
@@ -41,9 +39,11 @@
         <InputFile @key="(fileInputKey + 2)" id="emulated-cover" class="form-control mb-3" OnChange="e => cover = e.File" accept=".png,.jpg,.jpeg,.webp" />
         <div class="mb-3">
             <span>Categories</span>
-            <label class="ms-3"><InputCheckbox @bind-Value="draft.Arcade" /> Arcade</label>
-            <label class="ms-3"><InputCheckbox @bind-Value="draft.Fighter" /> Fighter</label>
-            <small class="d-block text-muted">Every uploaded game also appears in ROMS.</small>
+            @foreach (var category in categoryDefinitions)
+            {
+                <label class="ms-3"><input type="checkbox" checked="@selectedCategories.Contains(category.Id)" @onchange="e => ToggleCategory(category.Id, (bool)e.Value!)" /> @category.Name</label>
+            }
+            <small class="d-block text-muted">Create or rename categories on the <a href="/games">Games page</a>.</small>
         </div>
         <label for="emulated-controls" class="form-label">Controls / player notes (optional)</label>
         <InputTextArea id="emulated-controls" class="form-control mb-3" @bind-Value="draft.ControlNotes" maxlength="1000" />
@@ -52,14 +52,14 @@
 </EditForm>
 @if (busy) { <p role="status">Uploading files and saving the game. Keep this page open.</p> }
 
-<h2>Your games</h2>
-@if (games.Count == 0) { <p>No emulated games saved yet.</p> }
+<div class="section-heading"><h2>Your emulated games</h2><span class="count-badge">@games.Count saved</span></div>
+@if (games.Count == 0) { <p class="empty-state">Your next classic starts here. Upload a ROM above to build your collection.</p> }
 <div class="row g-3">
     @foreach (var game in games)
     {
         <article class="col-sm-6 col-lg-4" @key="game.Id" data-game-id="@game.Id">
-            <div class="card h-100">
-                <img src="@CoverUrl(game)" alt="@game.Name cover" class="card-img-top" style="height:200px;object-fit:contain;background:#151822" />
+            <div class="card h-100 emulated-card">
+                <img src="@CoverUrl(game)" alt="@game.Name cover" class="card-img-top"  />
                 <div class="card-body">
                     <h3 class="h5">@game.Name</h3>
                     <p>@EmulatorSystems.Find(game.EmulatorCore)?.Name · @game.Categories</p>
@@ -75,6 +75,9 @@
 </div>
 
 @code {
+    private IReadOnlyList<CategoryDefinition> categoryDefinitions = [];
+    private HashSet<string> selectedCategories = ["roms"];
+    private void ToggleCategory(string id, bool selected) { if (selected) selectedCategories.Add(id); else selectedCategories.Remove(id); }
     private UploadDraft draft = new();
     private IBrowserFile? rom, bios, cover;
     private List<Game> games = [];
@@ -91,7 +94,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        try { await ReloadAsync(); }
+        try { categoryDefinitions = await CategoryStore.ListAsync(); await ReloadAsync(); }
         catch (Exception ex) { Logger.LogError(ex, "Loading emulated games failed"); error = "Unable to load games. Check the database connection."; }
     }
     protected override void OnAfterRender(bool firstRender) { if (firstRender) { ready = true; StateHasChanged(); } }
@@ -156,10 +159,11 @@
             {
                 Name = draft.Title.Trim(), EmulatorCore = system!.Core, PackageId = package,
                 RomFileName = storedRomName, BiosFileName = bios?.Name, CoverFileName = cover?.Name,
-                Categories = string.Join(',', new[] { "roms", draft.Arcade || system.Core is "mame2003_plus" or "fbneo" ? "arcade" : null, draft.Fighter ? "fighter" : null }.Where(id => id is not null)),
+                Categories = await CategoryIdsAsync(system.Core),
                 ControlNotes = draft.ControlNotes?.Trim()
             });
             package = null; // The committed database row now owns the package.
+            selectedCategories = ["roms"];
             draft = new(); rom = bios = cover = null; fileInputKey += 3; inferredTitle = false;
             message = "Game saved. It is now available in your library and the game selector.";
             await ReloadAsync();
@@ -196,12 +200,21 @@
             return false;
         }
     }
+    private async Task<string> CategoryIdsAsync(string core)
+    {
+        var ids = selectedCategories.ToHashSet();
+        if (core is "mame2003_plus" or "fbneo") ids.Add("arcade");
+        var available = (await CategoryStore.ListAsync()).Select(category => category.Id).ToHashSet();
+        ids.IntersectWith(available);
+        var value = string.Join(',', ids);
+        if (value.Length > 80) throw new ArgumentException("Too many categories selected. Remove a category and try again.");
+        return value;
+    }
+
     private sealed class UploadDraft
     {
         [Required, MaxLength(120)] public string Title { get; set; } = "";
         public string Core { get; set; } = "auto";
-        public bool Arcade { get; set; }
-        public bool Fighter { get; set; }
         [MaxLength(1000)] public string? ControlNotes { get; set; }
     }
 }

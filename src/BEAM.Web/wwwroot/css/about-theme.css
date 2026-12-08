@@ -1,0 +1,5 @@
+:root { --about-bg:#fafaf8; --about-text:#202522; --about-muted:#58605a; --about-accent:#3e6654; --about-border:#dcded8; --about-light-logo:block; --about-dark-logo:none; --about-scheme:light; }
+@media (prefers-color-scheme:dark) {
+    :root:not([data-about-theme="light"]) { --about-bg:#111413; --about-text:#f0f2ef; --about-muted:#b1bab3; --about-accent:#a3d0b6; --about-border:#343c36; --about-light-logo:none; --about-dark-logo:block; --about-scheme:dark; }
+}
+:root[data-about-theme="dark"] { --about-bg:#111413; --about-text:#f0f2ef; --about-muted:#b1bab3; --about-accent:#a3d0b6; --about-border:#343c36; --about-light-logo:none; --about-dark-logo:block; --about-scheme:dark; }

@@ -1,57 +1,148 @@
 @page "/games"
 @using BEAM.DAL
+@using BEAM.Web.Components.Games
+@using Microsoft.AspNetCore.WebUtilities
 @inject GameRepository Repository
+@inject LocalGameCatalog LocalCatalog
+@inject GameCategoryStore CategoryStore
 @inject ILogger<Games> Logger
 @inject GameAssetStore Storage
 
 <PageTitle>Games | BEAM</PageTitle>
-<h1>Games</h1>
-<a class="btn btn-primary mb-3" href="/emulated-games">Upload emulated games</a>
-<p>Your catalog is stored in local PostgreSQL. Download browser games in your library to play without a connection.</p>
-<a class="btn btn-outline-primary mb-3" href="/play/index.html" data-enhance-nav="false">Open downloadable library</a>
-
+<header class="page-heading">
+    <div><p class="eyebrow">YOUR UNIVERSE / CATALOG</p>
+        <h1>Games<span class="accent">.</span></h1>
+        <p>Manage all your games: Unity, local, and emulated games.</p></div>
+    <a class="btn btn-outline-primary" href="/play/index.html" data-enhance-nav="false">Offline library ↗</a></header>
 @if (error is not null)
 {
     <div class="alert alert-danger" role="alert">@error</div>
 }
-
-<EditForm Model="draft" OnValidSubmit="AddAsync" FormName="add-game">
-    <DataAnnotationsValidator />
-    <label for="game-name" class="form-label">Game name</label>
-    <InputText id="game-name" class="form-control mb-2" @bind-Value="draft.Name" maxlength="120" disabled="@(!interactiveReady || busy)" />
-    <ValidationMessage For="() => draft.Name" />
-    <button class="btn btn-primary" disabled="@(!interactiveReady || busy)">Add game</button>
-</EditForm>
-
+<section class="panel-surface add-game-panel"><p class="eyebrow">EXPAND YOUR COLLECTION</p>
+    <h2>Add a game</h2>
+    <EditForm Model="draft" OnValidSubmit="AddAsync" FormName="add-game">
+        <DataAnnotationsValidator/>
+        <label for="game-name" class="form-label">Game name</label>
+        <InputText id="game-name" class="form-control mb-2" @bind-Value="draft.Name" maxlength="120"
+                   disabled="@(!interactiveReady || busy)"/>
+        <ValidationMessage For="() => draft.Name"/>
+        <button class="btn btn-primary" disabled="@(!interactiveReady || busy)">Add game</button>
+    </EditForm>
+</section>
+<CategoryManager OnChanged="LoadCategoriesAsync"/>
+<div class="section-heading"><h2>All games (@(games?.Count ?? 0))</h2><a href="/emulated-games">Upload emulated games
+        ↗</a></div>
+@if (editing is not null)
+{
+    <section class="panel-surface" aria-label="Edit game">
+        <h2>Edit @editing.Data.Name</h2>
+        <EditForm Model="editDraft" OnValidSubmit="SaveAsync" FormName="edit-game">
+            <DataAnnotationsValidator/>
+            <ValidationSummary/>
+            <fieldset disabled="@busy">
+                <label for="edit-name" class="form-label">Title</label>
+                <InputText id="edit-name" class="form-control mb-2" @bind-Value="editDraft.Name" maxlength="120"/>
+                <label for="edit-launch" class="form-label">Launch URL</label>
+                <InputText id="edit-launch" class="form-control mb-2" @bind-Value="editDraft.LaunchPath" maxlength="240"
+                           disabled="@(editDraft.EmulatorCore is not null)"/>
+                <fieldset class="mb-3">
+                    <legend class="fs-6">Categories</legend>
+                    @foreach (var category in categoryDefinitions)
+                    {
+                        <label class="me-3"><input type="checkbox" checked="@selectedCategories.Contains(category.Id)"
+                                                   @onchange="e => ToggleCategory(category.Id, (bool)e.Value!)"/> @category.Name
+                        </label>
+                    }
+                </fieldset>
+                @if (editing.Local is null)
+                {
+                    <label for="edit-notes" class="form-label">Controls / player notes</label>
+                    <InputTextArea id="edit-notes" class="form-control mb-2" @bind-Value="editDraft.ControlNotes"
+                                   maxlength="1000"/>
+                }
+                <button class="btn btn-primary" type="submit">Save changes</button>
+                <button class="btn btn-outline-secondary" type="button" @onclick="() => editing = null">Cancel</button>
+            </fieldset>
+        </EditForm>
+    </section>
+}
 @if (games is null)
 {
-    <p class="mt-3">Loading games…</p>
+    <p class="empty-state">Loading games…</p>
 }
 else if (games.Count == 0)
 {
-    <p class="mt-3">No games yet. Add your first game above.</p>
+    <p class="empty-state">No games yet. Add your first game above.</p>
 }
 else
 {
     <ul class="list-group mt-3">
         @foreach (var game in games)
         {
-            <li class="list-group-item d-flex justify-content-between align-items-center" @key="game.Id">
-                <span>@game.Name</span>
-                @if (game.LaunchPath is not null)
+            <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2"
+                @key="game.Key">
+                <span class="catalog-name"><span class="game-marker" aria-hidden="true">✦</span>@game.Data.Name <small
+                        class="text-muted">(@game.Type)</small></span>
+                <div class="d-flex align-items-center gap-2">
+
+                    @if (!string.IsNullOrWhiteSpace(game.Data.LaunchPath))
+                    {
+                        var playUrl = QueryHelpers.AddQueryString(game.Data.LaunchPath, "arcade", "1");
+                        <a href="@playUrl" data-enhance-nav="false" class="btn btn-outline-primary btn-sm">Play</a>
+                    }
+
+                    <button class="btn btn-outline-primary btn-sm" disabled="@(!interactiveReady || busy)"
+                            @onclick="() => Edit(game)" aria-label="Edit @game.Data.Name">Edit
+                    </button>
+                    <button class="btn btn-outline-danger btn-sm" disabled="@(!interactiveReady || busy)"
+                            @onclick="() => pendingDelete = game.Key" aria-label="Delete @game.Data.Name">Delete
+                    </button>
+                </div>
+                @if (pendingDelete == game.Key)
                 {
-                    <a href="@game.LaunchPath" data-enhance-nav="false">Play online</a>
+                    <div class="w-100" role="alert">
+                        <p>Delete @game.Data.Name from the
+                            catalog? @(game.Local is null ? "Uploaded game files will also be removed." : "Bundled files and existing offline downloads will remain on disk.")</p>
+                        <button class="btn btn-danger btn-sm" disabled="@busy" @onclick="() => DeleteAsync(game)">
+                            Confirm delete
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" disabled="@busy"
+                                @onclick="() => pendingDelete = null">Cancel
+                        </button>
+                    </div>
                 }
-                <button class="btn btn-outline-danger btn-sm" disabled="@(!interactiveReady || busy)"
-                        @onclick="() => DeleteAsync(game.Id)" aria-label="Delete @game.Name">Delete</button>
             </li>
         }
     </ul>
 }
 
 @code {
+
+    private sealed record CatalogItem(string Key, Game Data, GameCover? Local = null)
+    {
+        public string Type => Data.EmulatorCore is not null ? "Emulated" : Data.LaunchPath?.Contains("unity", StringComparison.OrdinalIgnoreCase) == true ? "Unity" : Local is not null ? "Local / bundled" : "Local";
+    }
+
+    private IReadOnlyList<CategoryDefinition> categoryDefinitions = [];
+    private HashSet<string> selectedCategories = [];
+
+    private async Task LoadCategoriesAsync()
+    {
+        categoryDefinitions = await CategoryStore.ListAsync();
+        selectedCategories.IntersectWith(categoryDefinitions.Select(category => category.Id));
+    }
+
+    private void ToggleCategory(string id, bool selected)
+    {
+        if (selected) selectedCategories.Add(id);
+        else selectedCategories.Remove(id);
+    }
+
     private Game draft = new();
-    private List<Game>? games;
+    private Game editDraft = new();
+    private CatalogItem? editing;
+    private string? pendingDelete;
+    private List<CatalogItem>? games;
     private string? error;
     private bool busy;
     private bool interactiveReady;
@@ -65,21 +156,72 @@ else
         }
     }
 
-    protected override async Task OnInitializedAsync() => await RunAsync(async () => games = await Repository.ListAsync());
+    protected override async Task OnInitializedAsync() => await RunAsync(ReloadAsync);
+
+    private async Task ReloadAsync()
+    {
+        await LoadCategoriesAsync();
+        var local = (await LocalCatalog.ListAsync()).Select(game => new CatalogItem("local-" + game.Id,
+            new Game { Name = game.Title, LaunchPath = game.LaunchUrl, Categories = string.Join(',', game.CategoryIds) }, game));
+        games = local.ToList();
+        games.AddRange((await Repository.ListAsync()).Select(game => new CatalogItem("db-" + game.Id, game)));
+        games = games.OrderBy(game => game.Data.Name, StringComparer.OrdinalIgnoreCase).ToList();
+    }
+
+    private void Edit(CatalogItem game)
+    {
+        selectedCategories = game.Data.Categories.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        editing = game;
+        pendingDelete = null;
+        editDraft = new Game
+        {
+            Id = game.Data.Id, Name = game.Data.Name, LaunchPath = game.Data.LaunchPath,
+            Categories = game.Data.Categories, ControlNotes = game.Data.ControlNotes, EmulatorCore = game.Data.EmulatorCore
+        };
+    }
+
+    private async Task SaveAsync() => await RunAsync(async () =>
+    {
+        if (editing is null) return;
+        await LoadCategoriesAsync();
+        editDraft.Categories = string.Join(',', selectedCategories);
+        if (editDraft.Categories.Length > 80) throw new ArgumentException("Too many categories selected. Remove a category and try again.");
+        editDraft.Name = editDraft.Name.Trim();
+        if (editDraft.Name.Length == 0) throw new ArgumentException("Enter a game title.");
+        var launch = editDraft.LaunchPath?.Trim();
+        if (!string.IsNullOrEmpty(launch) && !(launch.StartsWith('/') && !launch.StartsWith("//") && !launch.Contains('\\')))
+            throw new ArgumentException("Use a local launch URL starting with /.");
+        editDraft.LaunchPath = string.IsNullOrEmpty(launch) ? null : launch;
+        if (editing.Local is { } local)
+            await LocalCatalog.SaveAsync(local with
+            {
+                Title = editDraft.Name, LaunchUrl = editDraft.LaunchPath,
+                CategoryIds = editDraft.Categories.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            });
+        else await Repository.UpdateAsync(editDraft);
+        editing = null;
+        await ReloadAsync();
+    });
 
     private async Task AddAsync() => await RunAsync(async () =>
     {
         await Repository.AddAsync(draft.Name);
         draft = new();
-        games = await Repository.ListAsync();
+        await ReloadAsync();
     });
 
-    private async Task DeleteAsync(int id) => await RunAsync(async () =>
+    private async Task DeleteAsync(CatalogItem game) => await RunAsync(async () =>
     {
-        var game = await Repository.FindAsync(id);
-        await Repository.DeleteAsync(id);
-        Storage.Remove(game?.PackageId);
-        games = await Repository.ListAsync();
+        if (game.Local is not null) await LocalCatalog.SaveAsync(game.Local, deleted: true);
+        else
+        {
+            await Repository.DeleteAsync(game.Data.Id);
+            Storage.Remove(game.Data.PackageId);
+        }
+
+        if (editing?.Key == game.Key) editing = null;
+        pendingDelete = null;
+        await ReloadAsync();
     });
 
     private async Task RunAsync(Func<Task> action)
@@ -87,13 +229,23 @@ else
         if (busy) return;
         busy = true;
         error = null;
-        try { await action(); }
+        try
+        {
+            await action();
+        }
+        catch (ArgumentException ex)
+        {
+            error = ex.Message;
+        }
         catch (Exception ex)
         {
             Logger.LogError(ex, "Game operation failed");
-            error = "Unable to access games. Check the database connection and try again.";
+            error = "Unable to save or load games. Check storage and the database connection, then try again.";
         }
-        finally { busy = false; }
+        finally
+        {
+            busy = false;
+        }
     }
-}
 
+}

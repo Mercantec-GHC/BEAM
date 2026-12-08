@@ -1,0 +1,94 @@
+@inject GameCategoryStore CategoryStore
+@inject BEAM.DAL.GameRepository Repository
+@inject LocalGameCatalog LocalCatalog
+<section class="panel-surface my-4" aria-label="Manage categories">
+    <h2>Categories</h2>
+    <p>Create categories, then assign them when editing a game. Renaming a category keeps its games assigned.</p>
+    @if (error is not null) { <div class="alert alert-danger" role="alert">@error</div> }
+    @if (message is not null) { <p role="status">@message</p> }
+    <fieldset disabled="@(!ready || busy)">
+        <label for="new-category" class="form-label">New category name</label>
+        <div class="d-flex gap-2 mb-3">
+            <input id="new-category" class="form-control" maxlength="60" @bind="newName" />
+            <button type="button" class="btn btn-primary" @onclick="AddAsync">Add category</button>
+        </div>
+        @foreach (var category in categories)
+        {
+            <div class="d-flex gap-2 align-items-center flex-wrap mb-2" @key="category.Id">
+                @if (editingId == category.Id)
+                {
+                    <label class="visually-hidden" for="rename-category">Category name</label>
+                    <input id="rename-category" class="form-control" maxlength="60" @bind="editName" />
+                    <button type="button" class="btn btn-primary btn-sm" @onclick="RenameAsync">Save category</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" @onclick="() => editingId = null">Cancel</button>
+                }
+                else
+                {
+                    <span class="flex-grow-1">@category.Name</span>
+                    <button type="button" class="btn btn-outline-primary btn-sm" aria-label="Rename category @category.Name" @onclick="() => StartRename(category)">Rename</button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" aria-label="Delete category @category.Name" @onclick="() => pendingDelete = category.Id">Delete</button>
+                }
+                @if (pendingDelete == category.Id)
+                {
+                    <div class="w-100" role="alert">
+                        <p>Delete the category “@category.Name”? It will be removed from all games. The games will be kept.</p>
+                        <button type="button" class="btn btn-danger btn-sm" @onclick="() => DeleteAsync(category.Id)">Confirm category deletion</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" @onclick="() => pendingDelete = null">Cancel category deletion</button>
+                    </div>
+                }
+            </div>
+        }
+    </fieldset>
+</section>
+
+@code {
+    [Parameter] public EventCallback OnChanged { get; set; }
+    private IReadOnlyList<CategoryDefinition> categories = [];
+    private string newName = "", editName = "";
+    private string? editingId, pendingDelete, error, message;
+    private bool ready, busy;
+    protected override async Task OnInitializedAsync()
+    {
+        try { categories = await CategoryStore.ListAsync(); }
+        catch (Exception) { error = "Unable to load categories. Reload and try again."; }
+    }
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender) { ready = true; StateHasChanged(); }
+    }
+    private void StartRename(CategoryDefinition category) { pendingDelete = null; editingId = category.Id; editName = category.Name; message = null; }
+    private async Task DeleteAsync(string id)
+    {
+        if (busy) return;
+        busy = true; error = message = null;
+        try
+        {
+            await CategoryStore.DeleteAsync(id, Repository, LocalCatalog);
+            categories = await CategoryStore.ListAsync();
+            pendingDelete = null;
+            if (editingId == id) editingId = null;
+            message = "Category deleted. Games have been kept.";
+            await OnChanged.InvokeAsync();
+        }
+        catch (Exception) { error = "Unable to delete the category. Check storage and the database connection, then retry."; }
+        finally { busy = false; }
+    }
+    private async Task AddAsync() => await SaveAsync(null, newName);
+    private async Task RenameAsync() => await SaveAsync(editingId, editName);
+    private async Task SaveAsync(string? id, string name)
+    {
+        if (busy) return;
+        busy = true; error = message = null;
+        try
+        {
+            await CategoryStore.SaveAsync(id, name);
+            categories = await CategoryStore.ListAsync();
+            if (id is null) newName = ""; else editingId = null;
+            message = id is null ? "Category added." : "Category renamed.";
+            await OnChanged.InvokeAsync();
+        }
+        catch (ArgumentException ex) { error = ex.Message; }
+        catch (Exception) { error = "Unable to save categories. Check storage and try again."; }
+        finally { busy = false; }
+    }
+}

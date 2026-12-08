@@ -1,6 +1,13 @@
 @inject IJSRuntime JS
 
-<beam-cover-flow @key="Categories" class="cover-flow" data-initial-game="@InitialGameId" aria-label="Game selector" aria-roledescription="carousel">
+<beam-cover-flow @key="Categories" class="cover-flow" data-initial-game="@InitialGameId" aria-label="Game selector"
+                 aria-roledescription="carousel">
+    <div class="arcade-space" aria-hidden="true">
+        <div class="space-stars"></div>
+        <i class="shooting-star"></i>
+        <i class="shooting-star shooting-star-second"></i>
+        <i class="shooting-star shooting-star-third"></i>
+    </div>
     <section class="game-session" aria-label="Running game" hidden>
         <iframe class="game-player" title="Game" src="about:blank" allow="autoplay; gamepad"></iframe>
     </section>
@@ -17,13 +24,16 @@
                 <div data-id="@category.Id" data-name="@category.Name">
                     @foreach (var game in category.Games)
                     {
-                        <span data-id="@game.Id" data-title="@game.Title" data-categories="@string.Join(",", game.CategoryIds)" data-image="@game.ImageUrl" data-launch="@game.LaunchUrl"></span>
+                        <span data-id="@game.Id" data-title="@game.Title"
+                              data-categories="@string.Join(",", game.CategoryIds)" data-image="@game.ImageUrl"
+                              data-launch="@game.LaunchUrl"></span>
                     }
                 </div>
             }
         </div>
         <span class="category-name">@Categories[0].Name</span>
-        <div class="flow-stage" tabindex="0" aria-label="Game covers. Use left and right arrow keys to browse, and Up or Down to switch category.">
+        <div class="flow-stage" tabindex="0"
+             aria-label="Game covers. Use arrow keys, the D-pad or left stick to browse and switch category. Press Enter, A or Start to play. Press F8 or Back + Start to return. Press a controller button to connect.">
             <div class="cover-window">
                 @* One bounded pool is reused for every category, including empty ones. *@
                 @for (var slot = -3; slot <= 3; slot++)
@@ -33,15 +43,18 @@
                     var hidden = game is null || (initialGames.Count == 1 ? slot != 0 : Math.Abs(slot) > 2);
                     <button type="button" class="game-cover" data-slot="@slot" data-index="@index"
                             style="z-index:@(10 - Math.Abs(slot))" tabindex="@(hidden ? -1 : 0)"
-                            aria-hidden="@(hidden ? "true" : "false")" aria-label="@(game is null ? "No game" : $"Select {game.Title}")"
+                            aria-hidden="@(hidden ? "true" : "false")"
+                            aria-label="@(game is null ? "No game" : $"Select {game.Title}")"
                             aria-pressed="@(game is not null && slot == 0 ? "true" : "false")">
-                        <img src="@game?.ImageUrl" alt="@(game is null ? "" : $"{game.Title} cover")" draggable="false" decoding="async" width="600" height="600" />
+                        <img src="@game?.ImageUrl" alt="@(game is null ? "" : $"{game.Title} cover")" draggable="false"
+                             decoding="async" width="600" height="600"/>
                     </button>
                 }
             </div>
         </div>
         <p class="category-empty" hidden="@(initialGames.Count > 0)">No games in this category yet.</p>
-        <span class="selection-status" role="status" aria-live="polite" aria-atomic="true">@Categories[0].Name: @(initialGames.Count == 0 ? "No games yet" : initialGames[0].Title)</span>
+        <span class="selection-status" role="status" aria-live="polite"
+              aria-atomic="true">@Categories[0].Name: @(initialGames.Count == 0 ? "No games yet" : initialGames[0].Title)</span>
     }
 </beam-cover-flow>
 
@@ -57,4 +70,5 @@
             await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./Components/Games/GameCoverFlow.razor.js");
         }
     }
+
 }

@@ -3,26 +3,39 @@
 @using BEAM.Web.Components.Games
 @using BEAM.DAL
 @inject GameRepository Repository
+@inject LocalGameCatalog LocalCatalog
+@inject GameCategoryStore CategoryStore
 @inject ILogger<GameSlider> Logger
 
 <PageTitle>Game selector | BEAM</PageTitle>
 
-<GameCoverFlow Categories="categories" InitialGameId="@GameId" />
+<GameCoverFlow Categories="categories" InitialGameId="@GameId"/>
 
 @code {
-    [SupplyParameterFromQuery(Name = "game")] public string? GameId { get; set; }
+
+    [SupplyParameterFromQuery(Name = "game")]
+    public string? GameId { get; set; }
+
     private IReadOnlyList<GameCategory> categories = DemoGameCatalog.Categories;
+
     protected override async Task OnInitializedAsync()
     {
+        var local = await LocalCatalog.ListAsync();
+        var definitions = await CategoryStore.ListAsync();
+        categories = DemoGameCatalog.BuildCategories([], local, definitions);
         try
         {
-            var uploaded = (await Repository.ListAsync()).Where(game => game.EmulatorCore is not null && game.PackageId is not null)
+            var uploaded = (await Repository.ListAsync())
                 .Select(game => new GameCover($"uploaded-{game.Id}", game.Name,
                     game.Categories.Contains("fighter") ? "fighter" : "arcade",
-                    game.CoverFileName is null ? "/images/games/default-cover.svg" : GameAssetStore.Url(game.PackageId!, game.CoverFileName),
+                    game.CoverFileName is null || game.PackageId is null ? "/images/games/default-cover.svg" : GameAssetStore.Url(game.PackageId!, game.CoverFileName),
                     game.Categories.Split(',', StringSplitOptions.RemoveEmptyEntries), game.LaunchPath));
-            categories = DemoGameCatalog.BuildCategories(uploaded);
+            categories = DemoGameCatalog.BuildCategories(uploaded, local, definitions);
         }
-        catch (Exception ex) { Logger.LogWarning(ex, "Uploaded games unavailable; showing bundled catalog"); }
+        catch (Exception ex)
+        {
+            Logger.LogWarning(ex, "Uploaded games unavailable; showing bundled catalog");
+        }
     }
+
 }

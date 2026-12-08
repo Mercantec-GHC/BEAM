@@ -2,6 +2,7 @@ name: beam
 
 services:
   web:
+    restart: unless-stopped
     build:
       context: .
       dockerfile: Dockerfile
@@ -26,6 +27,7 @@ services:
         condition: service_healthy
 
   postgres:
+    restart: unless-stopped
     image: postgres:18
     environment:
       POSTGRES_DB: beam
@@ -42,6 +44,7 @@ services:
       retries: 12
 
   dashboard:
+    restart: unless-stopped
     image: mcr.microsoft.com/dotnet/aspire-dashboard:13.6.5
     ports:
       - "127.0.0.1:${BEAM_DASHBOARD_PORT:-18888}:18888"
