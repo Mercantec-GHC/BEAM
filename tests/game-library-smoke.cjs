@@ -32,6 +32,7 @@ function testRom() {
     try {
         await page.goto(`${base}/emulated-games`);
         await page.waitForFunction(() => !document.querySelector('fieldset').disabled);
+        await page.getByLabel('System / emulator', { exact: true }).selectOption('fceumm');
         await page.getByLabel('Title', { exact: true }).fill(title);
         await page.getByRole('button', { name: 'Save game', exact: true }).click();
         await page.getByRole('alert').filter({ hasText: 'Choose a ROM file' }).waitFor();
