@@ -198,3 +198,30 @@ https://docs.google.com/document/d/11LQO4RGVMj__4UehWCmgdmXCMFZWWjUe9_7eakC0ipU/
 
 The original Unity WebGL export is bundled as **Shadow Jump (Unity)** in All games, Homemade and Arcade. Open /GameSlider?game=shadow-jump-unity to select it. It runs inside the slider; F8 returns to the selection. Source build: shadow_jump_build. The separate Shadow Jumper browser port remains available.
 
+
+## End-to-end testing
+
+The Playwright suite in `tests/e2e` exercises the real Blazor server, PostgreSQL persistence, ROM upload/detection, cabinet launch/F8 return, cached library reload, and offline navigation fallback. It uses generated ROM data and does not require commercial ROMs or the emulator CDN.
+
+With Node.js 22+ and a running migrated instance (see Docker Compose above):
+
+```powershell
+npm ci
+npx playwright install chromium
+npm run test:e2e
+```
+
+The default target is `http://localhost:18080`. Set `BEAM_TEST_URL` for another instance, or `BEAM_CHROMIUM_PATH` to use an existing browser. Use a disposable database for testing; each catalog/upload check cleans up its own entries, and browser storage is isolated per test. Do not run competing suites against the same instance.
+
+`npm run test:e2e:ui` opens interactive mode; `npm run test:e2e:report` opens the HTML report. Failed tests retain traces and screenshots under `test-results`. `npm test` runs the existing Node unit checks.
+
+`.github/workflows/e2e.yml` builds the current app with a fresh PostgreSQL volume on pushes and pull requests, waits for database readiness, runs the checks, and uploads reports/container logs. It removes only its isolated test stack afterward. Hardware gamepad behavior and real emulator/core compatibility remain separate manual/opt-in checks described above.
+
+
+### GitHub Actions CI
+
+The **BEAM CI** workflow runs on every push and pull request. It can also be started from **Actions → BEAM CI → Run workflow** once the workflow is on the default branch. The `.NET build and ROM detection` and `Browser end-to-end tests` jobs report separately on each commit/PR. New commits cancel outdated runs on the same branch.
+
+No repository secrets are needed: the workflow creates a disposable PostgreSQL database and builds the app from source. Download `e2e-results` from the workflow run for the HTML report, failure screenshots/traces, JUnit results, and container logs. Reports are kept for seven days.
+
+Commit and push the workflow together with `package.json`, `package-lock.json`, `playwright.config.cjs`, and `tests/e2e/` to activate it. To enforce passing checks before merge, select both BEAM CI jobs in the repository's branch protection/ruleset settings after their first run. This workflow validates the app; it does not deploy to a server.

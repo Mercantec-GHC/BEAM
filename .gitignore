@@ -484,3 +484,8 @@ $RECYCLE.BIN/
 # Local arcade ROMs are supplied separately, never committed.
 src/BEAM.Web/App_Data/
 src/BEAM.Web/wwwroot/roms/*.zip
+
+# Node test dependencies and Playwright reports
+node_modules/
+playwright-report/
+blob-report/
