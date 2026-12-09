@@ -39,6 +39,19 @@
     user-select: none;
 }
 .cover-flow .flow-stage:focus { outline: none; }
+.cover-flow .slider-logo {
+    position: absolute;
+    top: max(16px, env(safe-area-inset-top));
+    left: max(16px, env(safe-area-inset-left));
+    width: clamp(72px, 12vw, 160px);
+    max-height: 16svh;
+    height: auto;
+    object-fit: contain;
+    object-position: top left;
+    z-index: 30;
+    pointer-events: none;
+    user-select: none;
+}
 /* Decorative space layers stay behind the interactive carousel. */
 .cover-flow .arcade-space {
     position: absolute;
