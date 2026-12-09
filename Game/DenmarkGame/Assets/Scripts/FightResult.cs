@@ -29,6 +29,7 @@ public class FightResult : MonoBehaviour
     private Button[] buttons;
     private float remainingTime;
     private bool tied;
+    public bool IsFinished => finished;
 
     private void Start()
     {
