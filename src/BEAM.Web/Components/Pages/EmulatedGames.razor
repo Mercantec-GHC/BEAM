@@ -1,0 +1,220 @@
+@page "/emulated-games"
+@using System.ComponentModel.DataAnnotations
+@using BEAM.DAL
+@inject GameRepository Repository
+@inject GameCategoryStore CategoryStore
+@inject GameAssetStore Storage
+@inject ILogger<EmulatedGames> Logger
+
+<PageTitle>Emulated games | BEAM</PageTitle>
+<header class="page-heading"><div><p class="eyebrow">YOUR UNIVERSE / THE CLASSICS</p><h1>Emulated games<span class="accent">.</span></h1><p>A new home for the games you grew up with.</p></div><a class="btn btn-outline-primary" href="/GameSlider" data-enhance-nav="false">Open game selector ↗</a></header>
+<div class="upload-intro panel-surface"><div><p class="eyebrow">FROM YOUR ARCHIVE TO THE ARCADE</p><h2>Bring your classics aboard</h2><p>Upload a ROM or ZIP and let BEAM detect its system. Choose a system manually for unrecognized files.</p></div><div class="upload-limits"><span>ROM <strong>512 MB</strong></span><span>BIOS <strong>32 MB</strong></span><span>Cover <strong>5 MB</strong></span></div><p class="upload-note">Add optional BIOS, cover art and notes before selecting a ROM when automatic installation is enabled. Covers accept PNG, JPEG or WebP. Files stay on this server; playing requires an internet connection.</p></div>
+@if (error is not null) { <div role="alert" class="alert alert-danger">@error</div> }
+@if (message is not null) { <p role="status" class="alert alert-success">@message</p> }
+@if (savedGameId is not null)
+{
+    <a class="btn btn-success mb-3" href="@($"/GameSlider?game=uploaded-{savedGameId}")" data-enhance-nav="false">View saved game in selector</a>
+}
+
+<EditForm Model="draft" OnValidSubmit="SaveAsync" FormName="upload-emulated-game">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <fieldset disabled="@(!ready || busy)" class="panel-surface upload-form">
+        <legend>Add a game</legend>
+        <label for="emulated-title" class="form-label">Title</label>
+        <InputText id="emulated-title" class="form-control mb-3" @bind-Value="draft.Title" @bind-Value:after="() => inferredTitle = false" maxlength="120" />
+        <label for="emulated-system" class="form-label">System / emulator</label>
+        <InputSelect id="emulated-system" class="form-select mb-2" @bind-Value="draft.Core">
+            <option value="auto">Detect automatically</option>
+            @foreach (var system in EmulatorSystems.All) { <option value="@system.Core">@system.Name</option> }
+        </InputSelect>
+        <p class="text-muted">@EmulatorSystems.Find(draft.Core)?.Hint</p>
+        <label for="emulated-rom" class="form-label">ROM file (required)</label>
+        <InputFile @key="fileInputKey" id="emulated-rom" class="form-control mb-3" OnChange="RomSelectedAsync" accept="@string.Join(',', EmulatorSystems.All.SelectMany(system => system.Extensions).Distinct())" />
+        <label class="d-block mb-3"><InputCheckbox @bind-Value="autoInstall" /> Install recognized ROMs immediately when automatic detection is selected</label>
+        @if (detectionMessage is not null) { <p role="status" class="alert alert-info">@detectionMessage</p> }
+        <label for="emulated-bios" class="form-label">BIOS file (optional)</label>
+        <InputFile @key="(fileInputKey + 1)" id="emulated-bios" class="form-control mb-3" OnChange="e => bios = e.File" accept=".bin,.rom,.zip" />
+        <label for="emulated-cover" class="form-label">Cover image (optional)</label>
+        <InputFile @key="(fileInputKey + 2)" id="emulated-cover" class="form-control mb-3" OnChange="e => cover = e.File" accept=".png,.jpg,.jpeg,.webp" />
+        <div class="mb-3">
+            <span>Categories</span>
+            @foreach (var category in categoryDefinitions)
+            {
+                <label class="ms-3"><input type="checkbox" checked="@selectedCategories.Contains(category.Id)" @onchange="e => ToggleCategory(category.Id, (bool)e.Value!)" /> @category.Name</label>
+            }
+            <small class="d-block text-muted">Create or rename categories on the <a href="/games">Games page</a>.</small>
+        </div>
+        <label for="emulated-controls" class="form-label">Controls / player notes (optional)</label>
+        <InputTextArea id="emulated-controls" class="form-control mb-3" @bind-Value="draft.ControlNotes" maxlength="1000" />
+        <button class="btn btn-primary" type="submit">@(busy ? "Saving game…" : "Save game")</button>
+    </fieldset>
+</EditForm>
+@if (busy) { <p role="status">Uploading files and saving the game. Keep this page open.</p> }
+
+<div class="section-heading"><h2>Your emulated games</h2><span class="count-badge">@games.Count saved</span></div>
+@if (games.Count == 0) { <p class="empty-state">Your next classic starts here. Upload a ROM above to build your collection.</p> }
+<div class="row g-3">
+    @foreach (var game in games)
+    {
+        <article class="col-sm-6 col-lg-4" @key="game.Id" data-game-id="@game.Id">
+            <div class="card h-100 emulated-card">
+                <img src="@CoverUrl(game)" alt="@game.Name cover" class="card-img-top"  />
+                <div class="card-body">
+                    <h3 class="h5">@game.Name</h3>
+                    <p>@EmulatorSystems.Find(game.EmulatorCore)?.Name · @game.Categories</p>
+                    @if (game.RomFileName?.Equals("tektagt.zip", StringComparison.OrdinalIgnoreCase) == true && game.EmulatorCore == "mame2003_plus")
+                    { <p class="text-danger">Compatibility preview: this core lacks the Tekken Tag driver.</p> }
+                    <a class="btn btn-primary" href="@game.LaunchPath" data-enhance-nav="false">Play @game.Name</a>
+                    <a class="btn btn-outline-primary" href="@($"/GameSlider?game=uploaded-{game.Id}")" data-enhance-nav="false">Show in selector</a>
+                    <button type="button" class="btn btn-outline-danger" disabled="@(!ready || busy)" @onclick="() => DeleteAsync(game)" aria-label="Delete @game.Name">Delete</button>
+                </div>
+            </div>
+        </article>
+    }
+</div>
+
+@code {
+    private IReadOnlyList<CategoryDefinition> categoryDefinitions = [];
+    private HashSet<string> selectedCategories = ["roms"];
+    private void ToggleCategory(string id, bool selected) { if (selected) selectedCategories.Add(id); else selectedCategories.Remove(id); }
+    private UploadDraft draft = new();
+    private IBrowserFile? rom, bios, cover;
+    private List<Game> games = [];
+    private string? error, message;
+    private string? detectionMessage;
+    private bool autoInstall = true;
+    private bool inferredTitle;
+    private bool ready, busy;
+    private int fileInputKey;
+    private int? savedGameId;
+
+    private static string CoverUrl(Game game) => game.CoverFileName is null
+        ? "/images/games/default-cover.svg" : GameAssetStore.Url(game.PackageId!, game.CoverFileName);
+
+    protected override async Task OnInitializedAsync()
+    {
+        try { categoryDefinitions = await CategoryStore.ListAsync(); await ReloadAsync(); }
+        catch (Exception ex) { Logger.LogError(ex, "Loading emulated games failed"); error = "Unable to load games. Check the database connection."; }
+    }
+    protected override void OnAfterRender(bool firstRender) { if (firstRender) { ready = true; StateHasChanged(); } }
+    private async Task ReloadAsync() => games = (await Repository.ListAsync()).Where(game => game.EmulatorCore is not null).ToList();
+
+    private async Task RomSelectedAsync(InputFileChangeEventArgs args)
+    {
+        rom = args.File;
+        error = message = detectionMessage = null;
+        savedGameId = null;
+        if (string.IsNullOrWhiteSpace(draft.Title) || inferredTitle)
+        {
+            draft.Title = Path.GetFileNameWithoutExtension(rom.Name).Replace('_', ' ');
+            draft.Title = draft.Title[..Math.Min(120, draft.Title.Length)];
+            inferredTitle = true;
+        }
+        if (draft.Core == "auto" && autoInstall) await SaveAsync();
+    }
+
+    private async Task SaveAsync()
+    {
+        if (busy) return;
+        busy = true; error = message = null; savedGameId = null;
+        string? package = null;
+        try
+        {
+            if (string.IsNullOrWhiteSpace(draft.Title)) throw new ArgumentException("Enter a title.");
+            if (draft.Title.Length > 120 || draft.ControlNotes?.Length > 1000) throw new ArgumentException("Title must be at most 120 characters and notes at most 1000 characters.");
+            if (rom is null) throw new ArgumentException("Choose a ROM file.");
+            var system = EmulatorSystems.Find(draft.Core);
+            if (draft.Core != "auto" && system is null) throw new ArgumentException("Choose a supported system.");
+            if (system is not null && !system.Extensions.Contains(Path.GetExtension(rom.Name).ToLowerInvariant()))
+                throw new ArgumentException($"This system accepts {string.Join(", ", system.Extensions)} files.");
+            if (bios is not null && !new[] { ".bin", ".rom", ".zip" }.Contains(Path.GetExtension(bios.Name).ToLowerInvariant()))
+                throw new ArgumentException("BIOS files must be BIN, ROM or ZIP files.");
+            var files = new[] { rom, bios, cover }.Where(file => file is not null).Cast<IBrowserFile>().ToArray();
+            foreach (var file in files) GameAssetStore.FileName(file.Name);
+            if (files.Select(file => file.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count() != files.Length)
+                throw new ArgumentException("ROM, BIOS and cover files must have different filenames.");
+            package = Guid.NewGuid().ToString("N");
+            await Storage.SaveAsync(package, rom, GameAssetStore.MaxRomBytes);
+            var storedRomName = rom.Name;
+            if (draft.Core == "auto")
+            {
+                var detected = await RomDetector.DetectAsync(Storage.Resolve(package, rom.Name)!, rom.Name);
+                detectionMessage = detected.Message;
+                if (detected.Core is null) throw new ArgumentException(detected.Message);
+                system = EmulatorSystems.Find(detected.Core)!;
+                if (detected.FileName is not null && detected.FileName != rom.Name)
+                {
+                    storedRomName = GameAssetStore.FileName(detected.FileName);
+                    if (new[] { bios?.Name, cover?.Name }.Any(name => string.Equals(name, storedRomName, StringComparison.OrdinalIgnoreCase)))
+                        throw new ArgumentException("The detected arcade ROM filename conflicts with the BIOS or cover filename. Rename that optional file and retry.");
+                    File.Move(Storage.Resolve(package, rom.Name)!, Storage.Resolve(package, storedRomName)!);
+                }
+                if (inferredTitle && detected.Title is not null)
+                    draft.Title = detected.Title[..Math.Min(120, detected.Title.Length)];
+            }
+            if (bios is not null) await Storage.SaveAsync(package, bios, GameAssetStore.MaxBiosBytes);
+            if (cover is not null) await Storage.SaveAsync(package, cover, GameAssetStore.MaxCoverBytes, cover: true);
+            savedGameId = await Repository.AddEmulatedAsync(new Game
+            {
+                Name = draft.Title.Trim(), EmulatorCore = system!.Core, PackageId = package,
+                RomFileName = storedRomName, BiosFileName = bios?.Name, CoverFileName = cover?.Name,
+                Categories = await CategoryIdsAsync(system.Core),
+                ControlNotes = draft.ControlNotes?.Trim()
+            });
+            package = null; // The committed database row now owns the package.
+            selectedCategories = ["roms"];
+            draft = new(); rom = bios = cover = null; fileInputKey += 3; inferredTitle = false;
+            message = "Game saved. It is now available in your library and the game selector.";
+            await ReloadAsync();
+        }
+        catch (ArgumentException ex) { error = ex.Message; }
+        catch (Exception ex) { Logger.LogError(ex, "Saving emulated game failed"); error = "Unable to save the game. Check storage and the database connection, then retry."; }
+        finally
+        {
+            if (package is not null) TryRemove(package);
+            busy = false;
+        }
+    }
+    private async Task DeleteAsync(Game game)
+    {
+        if (busy) return;
+        busy = true; error = message = null; savedGameId = null;
+        try
+        {
+            await Repository.DeleteAsync(game.Id);
+            var removed = TryRemove(game.PackageId);
+            await ReloadAsync();
+            message = removed ? "Game and uploaded files removed." : "Game removed from the catalog.";
+        }
+        catch (Exception ex) { Logger.LogError(ex, "Deleting emulated game failed"); error = "Unable to delete the game. Try again."; }
+        finally { busy = false; }
+    }
+    private bool TryRemove(string? package)
+    {
+        try { Storage.Remove(package); return true; }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Cleaning up game package failed");
+            error ??= "Uploaded files could not be removed from storage. Check the server's storage permissions.";
+            return false;
+        }
+    }
+    private async Task<string> CategoryIdsAsync(string core)
+    {
+        var ids = selectedCategories.ToHashSet();
+        if (core is "mame2003_plus" or "fbneo") ids.Add("arcade");
+        var available = (await CategoryStore.ListAsync()).Select(category => category.Id).ToHashSet();
+        ids.IntersectWith(available);
+        var value = string.Join(',', ids);
+        if (value.Length > 80) throw new ArgumentException("Too many categories selected. Remove a category and try again.");
+        return value;
+    }
+
+    private sealed class UploadDraft
+    {
+        [Required, MaxLength(120)] public string Title { get; set; } = "";
+        public string Core { get; set; } = "auto";
+        [MaxLength(1000)] public string? ControlNotes { get; set; }
+    }
+}

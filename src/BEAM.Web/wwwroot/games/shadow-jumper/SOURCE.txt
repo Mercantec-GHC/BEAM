@@ -1,0 +1,27 @@
+Shadow Jumper browser port for BEAM
+
+Upstream: https://github.com/kev1n012/Shadow-Jumper/tree/Dev-Game
+Source commit: 9d215f750e627629f333ec01a0dbf14c90d73e09
+
+Original artwork, TowerScene tile layout, sprite atlas rectangles, player spawn,
+movement settings and shadow caster paths are imported from that repository.
+Original assets retain their upstream ownership; no new license is granted here.
+The upstream repository contains third-party Cainos art and biome packs.
+
+This is a JavaScript/Canvas reimplementation, not a Unity WebGL export.
+It uses the scene's maxSpeed 8, jumpForce 7, jump cut 0.4 and falling gravity 1.3.
+Shadows extend five world units away from the player light and clip against
+ground edges. F toggles solid shadows, matching ShadowCaster2DCreator.Update.
+The unused timer UI script does not add a timed freeze or cooldown to that logic.
+
+Differences: browser SAT collision instead of Unity Physics2D and URP; simplified
+lighting; static character art; touch/gamepad controls; safe freeze rejection
+when a shadow would trap the player; restart, local best height and a summit
+completion screen. Unity materials, UI animation and prefab lanterns are not
+recreated. Movement/collision feel may differ from the Unity editor.
+
+To regenerate imported assets and level.json from a Dev-Game checkout:
+node tools/import-shadow-jumper.cjs PATH_TO_CHECKOUT
+
+The port is self-contained and has no CDN/runtime dependency. It is installed
+as a bundled slider game, not registered in the PWA offline download library.

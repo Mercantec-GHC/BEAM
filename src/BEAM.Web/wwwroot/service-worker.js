@@ -1,4 +1,4 @@
-const SHELL = 'beam-shell-v1';
+const SHELL = 'beam-shell-v2';
 const GAME = 'beam-game-dodge-v1';
 const SHELL_FILES = ['/play/index.html', '/play/library.js', '/play/style.css', '/offline.html',
     '/pwa.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
@@ -49,3 +49,4 @@ self.addEventListener('fetch', event => {
             (await caches.match('/offline.html')) ?? Response.error()));
     }
 });
+

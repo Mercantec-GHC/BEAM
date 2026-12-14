@@ -1,23 +1,8 @@
-﻿@inherits LayoutComponentBase
-
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
-
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-        </div>
-
-        <article class="content px-4">
-            @Body
-        </article>
-    </main>
+@inherits LayoutComponentBase
+<div class="control-panel">
+    <div class="panel-space" aria-hidden="true"></div>
+    <header class="panel-header"><NavMenu /></header>
+    <main id="main-content" class="panel-content" tabindex="-1">@Body</main>
+    <footer class="panel-footer"><span>BEAM / MISSION CONTROL</span><span>Your games. Your universe.</span></footer>
 </div>
-
-<div id="blazor-error-ui" data-nosnippet>
-    An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
-    <span class="dismiss">🗙</span>
-</div>
+<div id="blazor-error-ui" data-nosnippet>Something went wrong. <a href="." class="reload">Reload</a><span class="dismiss">×</span></div>

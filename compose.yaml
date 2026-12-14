@@ -2,6 +2,7 @@ name: beam
 
 services:
   web:
+    restart: unless-stopped
     build:
       context: .
       dockerfile: Dockerfile
@@ -11,11 +12,14 @@ services:
       ASPNETCORE_ENVIRONMENT: Production
       HttpsRedirection__Enabled: "false"
       HealthChecks__Enabled: "true"
-      ConnectionStrings__beamdb: "Host=postgres;Port=5432;Database=beam;Username=beam;Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      ConnectionStrings__beamdb: "Host=postgres;Port=5432;Database=beam;Username=beam;Password=${POSTGRES_PASSWORD:-beam}"
       Database__ApplyMigrations: "true"
+      GameStorage__Path: /app/game-data
       OTEL_SERVICE_NAME: beam-web
       OTEL_EXPORTER_OTLP_ENDPOINT: http://dashboard:18889
       OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+    volumes:
+      - game-data:/app/game-data
     depends_on:
       dashboard:
         condition: service_started
@@ -23,11 +27,12 @@ services:
         condition: service_healthy
 
   postgres:
+    restart: unless-stopped
     image: postgres:18
     environment:
       POSTGRES_DB: beam
       POSTGRES_USER: beam
-      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-beam}"
     ports:
       - "127.0.0.1:${BEAM_POSTGRES_PORT:-5432}:5432"
     volumes:
@@ -39,6 +44,7 @@ services:
       retries: 12
 
   dashboard:
+    restart: unless-stopped
     image: mcr.microsoft.com/dotnet/aspire-dashboard:13.6.5
     ports:
       - "127.0.0.1:${BEAM_DASHBOARD_PORT:-18888}:18888"
@@ -46,4 +52,5 @@ services:
       DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"
 
 volumes:
+  game-data:
   postgres-data:

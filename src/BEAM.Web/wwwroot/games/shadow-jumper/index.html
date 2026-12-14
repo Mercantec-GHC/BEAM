@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Shadow Jumper</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="game" aria-label="Shadow Jumper tower platformer"></canvas>
+<header><strong>SHADOW JUMPER</strong><span id="height">0 m</span><button id="freeze">F · Freeze shadows</button><button id="restart">Restart · R</button></header>
+<section id="menu" class="overlay"><div><p class="eyebrow">A SHADOW IS A WAY UP</p><h1>SHADOW<br>JUMPER</h1><p>Climb the tower. Freeze your light’s shadows<br>to turn them into solid paths.</p><button id="start" disabled>Loading…</button><p class="controls">← → / A D · Move &nbsp; Space / Z · Jump<br>F / X · Freeze or release &nbsp; R · Restart<br>Gamepad: stick / D-pad · A jump · X freeze<br>F8 · Return to BEAM</p><p id="status" role="status">Loading tower…</p></div></section>
+<footer id="hint">Move ← → · Jump Space / Z · Freeze F / X · Return F8</footer>
+<nav id="touch" aria-label="Touch controls"><button data-key="ArrowLeft" aria-label="Move left">◀</button><button data-key="ArrowRight" aria-label="Move right">▶</button><button data-key="Space" aria-label="Jump">Jump</button><button data-key="KeyF" aria-label="Freeze shadows">Freeze</button></nav>
+<script type="module" src="game.js"></script>
+</body></html>

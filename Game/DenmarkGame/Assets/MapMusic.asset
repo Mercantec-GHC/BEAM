@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e47e8ff5a43c44eb8e1ce8bcc7dc928d, type: 3}
+  m_Name: MapMusic
+  m_EditorClassIdentifier: Assembly-CSharp::MapMusicLibrary
+  tracks:
+  - clip: {fileID: 8300000, guid: 023a1c6ff150bea4993a75acc6fd4933, type: 3}
+    title: GTA VI
+    chosenBy: Jonas
+    volume: 0.22
+  - clip: {fileID: 8300000, guid: 9e97f413b04448647bf0116f3cc176bc, type: 3}
+    title: Meta Knights Revenge
+    chosenBy: Rene
+    volume: 0.22
+  - clip: {fileID: 8300000, guid: 10f98cd380d83804fae2a60f02ed304b, type: 3}
+    title: Cobalion, Virizion & Terrakion Battle Music
+    chosenBy: Domi
+    volume: 0.22
+  - clip: {fileID: 8300000, guid: d625a702ea2aa194e99707a71ba03490, type: 3}
+    title: Street Fighter Music
+    chosenBy: Emil
+    volume: 0.22

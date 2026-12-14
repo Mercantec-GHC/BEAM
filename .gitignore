@@ -245,6 +245,7 @@ ClientBin/
 *.dbproj.schemaview
 *.jfm
 *.pfx
+*.FCBak
 *.publishsettings
 orleans.codegen.cs
 
@@ -481,3 +482,11 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 *.af~lock~
+# Local arcade ROMs are supplied separately, never committed.
+src/BEAM.Web/App_Data/
+src/BEAM.Web/wwwroot/roms/*.zip
+
+# Node test dependencies and Playwright reports
+node_modules/
+playwright-report/
+blob-report/
