@@ -52,7 +52,7 @@ const uint8_t REPORT_ID_INDEX = 7;
 struct __attribute__((packed)) GamepadReport {
   uint8_t buttons;  // bit n = button n+1
   int8_t x;          // -127 left .. 127 right
-  int8_t y;          // -127 up .. 127 down
+  int8_t y;          // -127 down .. 127 up
 };
 
 
@@ -118,16 +118,19 @@ void updateReports() {
     for (uint8_t b = 0; b < BUTTONS_PER_PLAYER; b++)
       if (isPressed(pins.buttons[b])) r.buttons |= (1 << b);
     r.x = axis(isPressed(pins.left), isPressed(pins.right));
-    r.y = axis(isPressed(pins.up), isPressed(pins.down));
+    r.y = axis(isPressed(pins.down), isPressed(pins.up)); // axis 1 flipped: up = +127, down = -127
   }
 }
 
 void sendChangedReports() {
   for (uint8_t p = 0; p < PLAYER_COUNT; p++) { // iterate over all players
+
     // skip if report hasn't changed
     if (memcmp(&currentReports[p], &sentReports[p], sizeof(GamepadReport)) == 0) continue;
+
     // stop if HID is not ready
     if (!tud_hid_ready()) return;
+    
     // send report and update sentReports if successful
     if (tud_hid_report(p + 1, &currentReports[p], sizeof(GamepadReport))) sentReports[p] = currentReports[p];
   }
