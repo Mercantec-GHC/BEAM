@@ -17,36 +17,52 @@
 }
 
 <EditForm Model="draft" OnValidSubmit="SaveAsync" FormName="upload-emulated-game">
-    <DataAnnotationsValidator />
-    <ValidationSummary />
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
     <fieldset disabled="@(!ready || busy)" class="panel-surface upload-form">
         <legend>Add a game</legend>
         <label for="emulated-title" class="form-label">Title</label>
-        <InputText id="emulated-title" class="form-control mb-3" @bind-Value="draft.Title" @bind-Value:after="() => inferredTitle = false" maxlength="120" />
+        <InputText id="emulated-title" class="form-control mb-3" @bind-Value="draft.Title"
+                   @bind-Value:after="() => inferredTitle = false" maxlength="120"/>
         <label for="emulated-system" class="form-label">System / emulator</label>
         <InputSelect id="emulated-system" class="form-select mb-2" @bind-Value="draft.Core">
             <option value="auto">Detect automatically</option>
-            @foreach (var system in EmulatorSystems.All) { <option value="@system.Core">@system.Name</option> }
+            @foreach (var system in EmulatorSystems.All)
+            {
+                <option value="@system.Core">@system.Name</option>
+            }
         </InputSelect>
         <p class="text-muted">@EmulatorSystems.Find(draft.Core)?.Hint</p>
         <label for="emulated-rom" class="form-label">ROM file (required)</label>
-        <InputFile @key="fileInputKey" id="emulated-rom" class="form-control mb-3" OnChange="RomSelectedAsync" accept="@string.Join(',', EmulatorSystems.All.SelectMany(system => system.Extensions).Distinct())" />
-        <label class="d-block mb-3"><InputCheckbox @bind-Value="autoInstall" /> Install recognized ROMs immediately when automatic detection is selected</label>
-        @if (detectionMessage is not null) { <p role="status" class="alert alert-info">@detectionMessage</p> }
+        <InputFile @key="fileInputKey" id="emulated-rom" class="form-control mb-3" OnChange="RomSelectedAsync"
+                   accept="@string.Join(',', EmulatorSystems.All.SelectMany(system => system.Extensions).Distinct())"/>
+        <label class="d-block mb-3">
+            <InputCheckbox @bind-Value="autoInstall"/>
+            Install recognized ROMs immediately when automatic detection is selected</label>
+        @if (detectionMessage is not null)
+        {
+            <p role="status" class="alert alert-info">@detectionMessage</p>
+        }
         <label for="emulated-bios" class="form-label">BIOS file (optional)</label>
-        <InputFile @key="(fileInputKey + 1)" id="emulated-bios" class="form-control mb-3" OnChange="e => bios = e.File" accept=".bin,.rom,.zip" />
+        <InputFile @key="(fileInputKey + 1)" id="emulated-bios" class="form-control mb-3" OnChange="e => bios = e.File"
+                   accept=".bin,.rom,.zip"/>
         <label for="emulated-cover" class="form-label">Cover image (optional)</label>
-        <InputFile @key="(fileInputKey + 2)" id="emulated-cover" class="form-control mb-3" OnChange="e => cover = e.File" accept=".png,.jpg,.jpeg,.webp" />
+        <InputFile @key="(fileInputKey + 2)" id="emulated-cover" class="form-control mb-3"
+                   OnChange="e => cover = e.File" accept=".png,.jpg,.jpeg,.webp"/>
         <div class="mb-3">
             <span>Categories</span>
             @foreach (var category in categoryDefinitions)
             {
-                <label class="ms-3"><input type="checkbox" checked="@selectedCategories.Contains(category.Id)" @onchange="e => ToggleCategory(category.Id, (bool)e.Value!)" /> @category.Name</label>
+                <label class="ms-3"><input type="checkbox" checked="@selectedCategories.Contains(category.Id)"
+                                           @onchange="e => ToggleCategory(category.Id, (bool)e.Value!)"/> @category.Name
+                </label>
             }
-            <small class="d-block text-muted">Create or rename categories on the <a href="/games">Games page</a>.</small>
+            <small class="d-block text-muted">Create or rename categories on the <a href="/games">Games
+                    page</a>.</small>
         </div>
         <label for="emulated-controls" class="form-label">Controls / player notes (optional)</label>
-        <InputTextArea id="emulated-controls" class="form-control mb-3" @bind-Value="draft.ControlNotes" maxlength="1000" />
+        <InputTextArea id="emulated-controls" class="form-control mb-3" @bind-Value="draft.ControlNotes"
+                       maxlength="1000"/>
         <button class="btn btn-primary" type="submit">@(busy ? "Saving game…" : "Save game")</button>
     </fieldset>
 </EditForm>
