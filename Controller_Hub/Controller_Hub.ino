@@ -5,7 +5,7 @@
 const uint8_t PLAYER_COUNT = 2;   // number of gamepads the PC sees
 const uint8_t BUTTONS_PER_PLAYER = 7;
 const uint8_t EXPANDER_ADDRESSES[] = { 0x20, 0x21, 0x22 };
-const uint8_t EXPANDER_COUNT = sizeof(EXPANDER_ADDRESSES);
+const uint8_t EXPANDER_COUNT = sizeof(EXPANDER_ADDRESSES); // Size of list in bytes is also the number of expanders
 
 static const uint8_t GAMEPAD_DESCRIPTOR_TEMPLATE[] = {
   0x05, 0x01, // Usage Page (Generic Desktop): following usages are general input devices
@@ -93,9 +93,9 @@ const PlayerPins PLAYER_PINS[PLAYER_COUNT] = {
     { EXP_PIN(1,4), EXP_PIN(1,5), EXP_PIN(1,6), EXP_PIN(1,7), EXP_PIN(2,4), EXP_PIN(2,5), EXP_PIN(2,6) } },
 };
 
-uint8_t expanderStates[EXPANDER_COUNT];
-GamepadReport currentReports[PLAYER_COUNT];
-GamepadReport sentReports[PLAYER_COUNT];
+uint8_t expanderStates[EXPANDER_COUNT]; // State of all pins for each expander (1 byte, 8 pins per expander)
+GamepadReport currentReports[PLAYER_COUNT]; // The current state the HID report might be in progress of being updated
+GamepadReport sentReports[PLAYER_COUNT]; // The last state sent over HID
 
 void readExpanders() {
   for (uint8_t i = 0; i < EXPANDER_COUNT; i++) {
